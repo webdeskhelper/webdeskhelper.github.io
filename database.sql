@@ -201,6 +201,11 @@ create policy "komentar dibuat" on public.comments for insert to authenticated
   with check (not is_system and author_email = my_email()
               and exists (select 1 from tickets t where t.id = ticket_id and (is_pic() or t.pelapor_email = my_email())));
 
+-- Izin dasar untuk orang yang sudah login (aturan kunci di atas tetap menyaring isinya)
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.pic, public.tickets, public.comments to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+
 grant execute on function public.konfirmasi(bigint, boolean, text), public.ping() to authenticated;
 revoke execute on function public.tutup_otomatis(), public.catat(bigint, text) from public, anon, authenticated;
 
