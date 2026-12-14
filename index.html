@@ -1,38 +1,48 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WebDesk Helper</title>
-<meta name="description" content="Lapor dan pantau error UFIT, SFA, sistem, hardware, dan akun.">
+<meta name="description" content="Lapor dan pantau error UFIT, SFA, Unifam.Today, sistem, hardware, dan akun.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ===== WARNA & HURUF ===== */
-:root{--bg:#f4f4f3;--card:#fff;--soft:#f7f7f6;--ink:#1c1c1c;--muted:#6b6b6b;--line:#e4e4e2;--teal:#1c1c1c;--claret:#b42318}
+/* ===== WARNA: satu biru utama, sisanya netral ===== */
+:root{--p:#1E4FBF;--p-hover:#183F99;--p-soft:#E5ECF8;--p-ink:#132F73;
+  --bg:#F5F6F8;--card:#FFFFFF;--ink:#16181D;--muted:#6B7280;--line:#E5E7EB;--hover:#F3F4F6;--red:#B42318;--red-soft:#FDECEA;--ok:#2E7D4F;--shadow:0 1px 2px rgba(16,24,40,.05)}
+[data-theme=dark]{--p:#5B86E5;--p-hover:#7A9DEB;--p-soft:#1B2A4A;--p-ink:#C9D8F7;
+  --bg:#0F1115;--card:#181B21;--ink:#ECEEF2;--muted:#9AA1AC;--line:#272B33;--hover:#20242C;--red:#F0857A;--red-soft:#3A1F1D;--ok:#6CCB93;--shadow:none}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif}
-h1,h2,h3{line-height:1.1;margin:0}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0;border-radius:8px;padding:10px 16px;min-height:44px}
-.btn{background:var(--teal);color:#fff;font-weight:600}
-.btn2{background:#fff;color:var(--ink);border:1px solid var(--line)}
-.danger{background:var(--claret);color:#fff}
-input,select,textarea{width:100%;padding:10px;border:1px solid #d0d0cd;border-radius:8px;background:#fff;color:var(--ink);font-size:16px}
-textarea{min-height:90px;resize:vertical}
-:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;transition:background .2s,color .2s}
+h1,h2,h3{margin:0;line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:999px;padding:10px 18px;min-height:42px;background:var(--hover);font-weight:600;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-1px)}button:active{transform:scale(.97)}
+.btn{background:var(--p);color:#fff}.btn:hover{background:var(--p-hover)}
+.ghost{background:transparent;border:1px solid var(--line)}
+.danger{background:var(--red-soft);color:var(--red)}
+.link{background:none;padding:0;min-height:0;color:var(--muted);text-decoration:underline;font-weight:500;font-size:13px}.link:hover{transform:none}
+input,select,textarea{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:15px}
+textarea{min-height:96px;resize:vertical}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--p)}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
 .hide{display:none!important}
-.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
-.card{background:var(--card);border-radius:12px;padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
 .muted{color:var(--muted)}
-.pill{display:inline-block;border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;white-space:nowrap}
-/* Semua label abu-abu. Hanya yang penting dibedakan sedikit. */
-.pill{background:#efefed;color:#444;font-weight:500}
-.p-Tinggi{color:var(--claret);font-weight:700}.p-{color:#999}
-.s-Open{background:#fff;border:1px solid #c9c9c6;color:var(--ink);font-weight:700}
-.s-Resolved,.s-Closed{background:none;color:#888;padding-left:0}
-.k-Siap{background:var(--ink);color:#fff}.k-Libur{color:#999}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ccc;margin-right:6px}.dot.on{background:#3a9a5b}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.st-Queue{background:var(--p);color:#fff}
+.st-On-Progress{background:var(--p-soft);color:var(--p-ink)}
+.st-Resolved{background:transparent;border:1px dashed var(--p);color:var(--p);padding:2px 10px}
+.st-Closed{background:transparent;border:1px solid var(--line);color:var(--muted);padding:2px 10px}
+.pr-Tinggi{color:var(--red)}.pr-Sedang{color:var(--ink)}.pr-Rendah{color:var(--muted)}
+.tag{background:var(--hover);color:var(--muted);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}
+.rate{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--p)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block;opacity:.5}.dot.on{background:var(--ok);opacity:1}
+svg.i{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.av{width:36px;height:36px;border-radius:50%;background:var(--p-soft);color:var(--p-ink);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 transparent}30%{box-shadow:0 0 0 4px var(--p-soft);border-color:var(--p)}}
+.flash{animation:flash 1.6s ease 2}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -40,212 +50,369 @@ textarea{min-height:90px;resize:vertical}
 
 <!-- ================= HALAMAN MASUK ================= -->
 <style>
-#login{min-height:100vh;display:grid;place-items:center;padding:16px}
-#login .card{max-width:460px;width:100%;padding:32px}
-#login h1{font-size:40px;font-weight:800;margin-bottom:8px}
-.gbtn{width:100%;margin-top:16px;background:#fff;border:1px solid #ccc;font-weight:600;display:flex;gap:10px;align-items:center;justify-content:center}
-.pick{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
-.pick button{display:block;width:100%;text-align:left;background:var(--soft);margin-top:6px}
-.pick small{color:var(--muted)}
+#login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+@media(max-width:820px){#login{grid-template-columns:1fr}#login .brand{min-height:40vh}}
+#login .brand{background:var(--p);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+#login .brand h1{font-size:52px;font-weight:800;letter-spacing:-.02em}
+#login .brand p{font-size:19px;opacity:.9;max-width:420px;margin:14px 0 0}
+#login .side{display:grid;place-items:center;padding:32px;position:relative}
+#login .box{width:100%;max-width:400px}
+#login .box h2{font-size:28px;font-weight:800;margin-bottom:6px}
+.gbtn{width:100%;margin-top:22px;background:var(--card);border:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:center;min-height:50px}
+.themeBtn{position:absolute;top:18px;right:18px}
+.icon{padding:9px;min-height:0;background:var(--card);border:1px solid var(--line)}
 </style>
 <section id="login">
-  <div class="card">
-    <h1>WebDesk Helper</h1>
-    <p class="muted">Laporkan error UFIT, SFA, sistem, hardware, atau akun. Masuk pakai akun Google kamu.</p>
-    <button class="gbtn" id="gBtn">
-      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>
-      Masuk dengan Google
-    </button>
-    <p id="loginMsg" class="muted" style="min-height:24px;margin-top:12px"></p>
-    <p style="font-size:13px;margin-top:16px"><a href="privacy.html" style="color:var(--muted)">Kebijakan privasi</a></p>
+  <div class="brand">
+    <div style="display:flex;align-items:center;gap:10px;font-weight:700"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4z"/></svg>WebDesk Helper</div>
+    <div><h1>Lapor error,<br>pantau sampai beres.</h1>
+      <p>Satu tempat untuk melaporkan kendala UFIT, SFA, sistem, hardware, dan akun.</p></div>
+    <small style="opacity:.75">Tim support · ditangani oleh PIC yang sedang siap</small>
+  </div>
+  <div class="side">
+    <button class="icon themeBtn" data-theme-btn aria-label="Ganti tema terang/gelap"></button>
+    <div class="box">
+      <h2>Masuk</h2>
+      <p class="muted" style="margin:0">Gunakan akun Google kamu untuk melanjutkan.</p>
+      <button class="gbtn" id="gBtn">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>
+        Masuk dengan Google
+      </button>
+      <p id="loginMsg" class="muted" style="min-height:24px;margin-top:12px"></p>
+      <p style="font-size:13px;margin-top:8px"><a href="privacy.html" style="color:var(--muted)">Kebijakan privasi</a></p>
+    </div>
   </div>
 </section>
 
-<!-- ================= BAGIAN ATAS (SEMUA PERAN) ================= -->
+<!-- ================= BAR ATAS ================= -->
 <style>
-header{background:var(--ink);color:#fff}
-header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:14px}
-header h1{font-size:22px;font-weight:800}
-.who{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.badge{background:#3a3a3a;color:#fff;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:600}
-header select{width:auto;padding:6px 10px;min-height:36px}
-header .btn2{background:transparent;color:#fff;border-color:#555;min-height:36px;padding:6px 14px}
-.sample{font-size:13px;color:var(--muted);padding:12px 0 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 28px}
+.top h2{font-size:24px;font-weight:800}
+.me{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sample{font-size:12.5px;color:var(--muted);padding:0 28px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--p)}
 </style>
-<section id="app" class="hide">
-<header>
-  <div class="wrap">
-    <h1>WebDesk Helper</h1>
-    <div class="who">
-      <span id="meName"></span><span class="badge" id="meRole"></span>
-      <label id="myStatusBox" class="hide">Status saya:
-        <select id="myStatus"><option>Siap</option><option>Sibuk</option><option>Libur</option></select>
-      </label>
-      <button class="btn2" id="logout">Keluar</button>
-    </div>
-  </div>
-</header>
-<style>#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:20;max-width:90vw}</style>
-<div id="toast" class="hide" role="status"></div>
 
 <!-- ================= TAMPILAN PELAPOR ================= -->
 <style>
-#pelapor{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:16px;margin:16px auto 40px}
-@media(max-width:820px){#pelapor{grid-template-columns:minmax(0,1fr)}}
-#pelapor h2{font-size:24px;font-weight:800;margin-bottom:12px}
-#pelapor label{display:block;font-weight:600;margin:12px 0 4px}
-#pelapor form .btn{width:100%;margin-top:14px}
-#lapOk{color:var(--teal);font-weight:600;min-height:24px;margin-top:8px}
-.tk{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px;cursor:pointer;background:#fff;width:100%;text-align:left;display:block}
-.tk:hover{background:var(--soft)}
-.tk .top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
-.tk .ask{background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px;margin-top:8px;font-size:14px;font-weight:600}
+#pelapor .wrap{max-width:780px;margin:0 auto;padding:8px 20px 48px;display:grid;gap:18px}
+#pelapor .card{padding:24px}
+#pelapor h3{font-size:20px;font-weight:800;margin-bottom:14px}
+#pelapor label{display:block;font-weight:600;margin:12px 0 6px;font-size:14px}
+.g2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
+@media(max-width:600px){.g2{grid-template-columns:1fr}}
+.saran{margin-top:12px;border:1px solid var(--p);background:var(--p-soft);border-radius:16px;padding:12px 14px}
+.saran b{color:var(--p-ink)}
+.saran button{display:block;width:100%;text-align:left;background:var(--card);margin-top:8px;border-radius:12px;font-weight:600}
+.tk{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px;font-weight:400}
+.tk:hover{border-color:var(--p);transform:translateY(-2px)}
+.tk .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.ask{margin-top:10px;background:var(--p-soft);color:var(--p-ink);border-radius:12px;padding:8px 12px;font-size:13.5px;font-weight:600}
+.err{color:var(--red);font-size:13px;margin-top:6px;min-height:18px}
 </style>
-<main id="pelapor" class="wrap hide">
-  <div class="card">
-    <h2>Laporkan error</h2>
-    <form id="lapForm">
-      <label for="lapKat">Kategori</label>
-      <select id="lapKat"></select>
-      <label for="lapDesk">Error-nya apa?</label>
-      <textarea id="lapDesk" required placeholder="Contoh: Waktu cetak invoice di UFIT muncul tulisan 'printer not found'"></textarea>
-      <button class="btn" type="submit">Kirim laporan</button>
-      <div id="lapOk"></div>
-    </form>
+<section id="pelapor" class="hide">
+  <div class="top">
+    <div class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4z"/></svg>WebDesk Helper</div>
+    <div class="me">
+      <button class="ghost" id="lapPanduanBtn">Panduan</button>
+      <span class="av" data-av></span><span data-name style="font-weight:600"></span>
+      <button class="icon" data-theme-btn aria-label="Ganti tema terang/gelap"></button>
+      <button class="ghost" data-logout>Keluar</button></div>
   </div>
-  <div class="card">
-    <h2>Tiket saya</h2>
-    <div id="myTickets"></div>
-  </div>
-</main>
-
-<!-- ================= TAMPILAN PIC ================= -->
-<style>
-#pic{margin:16px auto 40px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
-.stat{background:var(--card);border-radius:12px;padding:16px}
-.stat b{display:block;font-size:38px;font-weight:800;line-height:1}
-.stat span{color:var(--muted);font-size:14px}
-.stat.hot b{color:var(--claret)}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
-@media(max-width:980px){.cols{grid-template-columns:minmax(0,1fr)}}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.tabs{display:flex;gap:4px;background:#fff;border-radius:10px;padding:4px;flex-wrap:wrap}
-.tabs button{background:none;padding:8px 12px;min-height:40px}
-.tabs button.on{background:var(--ink);color:#fff}
-.tabs i{font-style:normal;font-size:12px;opacity:.7;margin-left:4px}
-.bar select,.bar input{width:auto;flex:1 1 150px}
-.list{background:var(--card);border-radius:12px;overflow:hidden}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--muted);font-weight:600;background:var(--soft)}
-tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
-.no{font-weight:800;white-space:nowrap}
-.empty{padding:40px;text-align:center;color:var(--muted)}
-@media(max-width:700px){thead{display:none}tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}td{border:0;padding:3px 12px}td::before{content:attr(data-l);display:inline-block;width:7.5em;color:var(--muted);font-size:13px}}
-#beban h3{font-size:18px;font-weight:800;margin-bottom:4px}
-.pp{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:10px 0;border-bottom:1px solid var(--line)}
-.pp:last-child{border:0}
-.pp small{color:var(--muted);grid-column:1/-1}
-.load{grid-column:1/-1;height:6px;background:var(--soft);border-radius:4px;overflow:hidden}
-.load div{height:100%;background:var(--teal)}
-.addp{display:grid;grid-template-columns:1fr;gap:6px;margin-top:12px}
-.rm{background:none;color:var(--muted);text-decoration:underline;padding:0;min-height:0;font-size:13px}
-</style>
-<main id="pic" class="wrap hide">
-  <div class="stats" id="stats"></div>
-  <div class="cols">
-    <div>
-      <div class="bar">
-        <div class="tabs" id="tabs"></div>
-        <select id="fStatus" aria-label="Filter status"></select>
-        <input id="fCari" type="search" placeholder="Cari tiket…" aria-label="Cari">
-        <button class="btn2" id="csvBtn">Download CSV</button>
-      </div>
-      <div class="list">
-        <table>
-          <thead><tr><th>No</th><th>Tanggal</th><th>Pelapor</th><th>Kategori</th><th>Masalah</th><th>Prioritas</th><th>Status</th><th>PIC</th><th>Durasi</th></tr></thead>
-          <tbody id="rows"></tbody>
-        </table>
-        <div class="empty hide" id="empty">Belum ada tiket di sini.</div>
-      </div>
-    </div>
-    <aside class="card" id="beban">
-      <h3>Beban PIC</h3>
-      <p class="muted" style="margin:0 0 6px;font-size:14px">Tiket baru otomatis ke PIC yang <b>Siap</b>, utamakan yang online, lalu yang tiket aktifnya paling sedikit.</p>
-      <div id="people"></div>
-      <form class="addp" id="addForm">
-        <b style="font-size:14px">Tambah PIC</b>
-        <input id="addNama" placeholder="Nama" required>
-        <input id="addEmail" type="email" placeholder="email@gmail.com" required>
-        <button class="btn2" type="submit">Tambah</button>
+  <div class="wrap" id="lapHome">
+    <div class="card">
+      <h3>Laporkan error</h3>
+      <form id="lapForm" novalidate>
+        <div class="g2">
+          <div><label for="lapDist">Distributor / cabang</label><input id="lapDist" list="distList" placeholder="Ketik nama atau kota…" autocomplete="off"><datalist id="distList"></datalist></div>
+          <div><label for="lapJab">Jabatan</label><select id="lapJab"></select></div>
+        </div>
+        <label for="lapKat">Kategori</label><select id="lapKat"></select>
+        <div class="muted" style="font-size:12.5px;margin-top:4px" id="katNote"></div>
+        <label for="lapDesk">Error-nya apa?</label>
+        <textarea id="lapDesk" placeholder="Contoh: Waktu cetak invoice di UFIT muncul tulisan 'printer not found'"></textarea>
+        <div id="saran"></div>
+        <div class="err" id="lapErr"></div>
+        <button class="btn" type="submit" style="margin-top:6px">Kirim laporan</button>
+        <span id="lapOk" style="margin-left:12px;color:var(--p);font-weight:600"></span>
       </form>
-    </aside>
+    </div>
+    <div class="card"><h3>Tiket saya</h3><div id="myTickets"></div></div>
   </div>
-</main>
+  <div class="wrap hide" id="lapGuide">
+    <div><button class="link" id="lapBack">← Kembali ke laporan</button></div>
+    <div id="lapGuideList"></div>
+  </div>
 </section>
 
-<!-- ================= JENDELA DETAIL TIKET ================= -->
+<!-- ================= TAMPILAN PIC & MANAGER ================= -->
 <style>
-#modal{position:fixed;inset:0;background:rgba(26,24,23,.55);display:grid;place-items:center;padding:16px;z-index:9}
-#mBox{background:#fff;border-radius:16px;padding:24px;width:100%;max-width:640px;max-height:92vh;overflow:auto}
-#mBox h2{font-size:26px;font-weight:800}
-#mInfo{color:var(--muted);font-size:14px;margin:4px 0 12px}
-#mDesk{background:var(--soft);border-radius:10px;padding:12px;white-space:pre-wrap}
-#mBox label{display:block;font-weight:600;margin:12px 0 4px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:520px){.g2{grid-template-columns:1fr}}
-.konf{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px}
-.konf p{margin:0 0 8px;font-weight:600}
-.konf .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.chat{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
-.msg{padding:8px 12px;border-radius:10px;background:var(--soft);margin-top:8px}
-.msg.pic{background:#ececea}
-.msg small{color:var(--muted);display:block;font-size:12px}
-.msg.sys{background:none;color:var(--muted);font-size:13px;font-style:italic;padding:4px 0}
-.chatIn{display:flex;gap:8px;margin-top:10px}
-.chatIn textarea{min-height:44px}
+#pic{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+@media(max-width:820px){#pic{grid-template-columns:1fr}#pic aside{position:static!important;height:auto!important}}
+#pic aside{background:var(--card);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+#pic .logo{padding:4px 10px 18px}
+.nav{display:flex;align-items:center;gap:12px;width:100%;background:transparent;border-radius:14px;justify-content:flex-start;font-weight:600;color:var(--muted)}
+.nav:hover{background:var(--hover);transform:none}
+.nav.on{background:var(--p-soft);color:var(--p-ink)}
+.nav i{font-style:normal;margin-left:auto;background:var(--p);color:#fff;border-radius:999px;font-size:12px;padding:1px 8px}
+.who{margin-top:auto;border-top:1px solid var(--line);padding:14px 6px 0;display:grid;gap:10px}
+.who select{padding:8px 12px;border-radius:12px}
+.view{padding:6px 28px 48px}
+.ro{background:var(--p-soft);color:var(--p-ink);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;margin:10px 28px 0}
+</style>
+<section id="pic" class="hide">
+  <aside>
+    <div class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4z"/></svg>WebDesk Helper</div>
+    <div id="navList"></div>
+    <div class="who">
+      <div style="display:flex;gap:10px;align-items:center"><span class="av" data-av></span><div><b data-name></b><div class="muted" style="font-size:12.5px" id="roleLbl"></div></div></div>
+      <label class="muted" style="font-size:12.5px" id="myStatusBox">Status saya
+        <select id="myStatus"><option>Siap</option><option>Sibuk</option><option>Libur</option></select></label>
+      <button class="ghost" data-logout>Keluar</button>
+    </div>
+  </aside>
+  <main>
+    <div class="top"><h2 id="pageTitle"></h2><button class="icon" data-theme-btn aria-label="Ganti tema terang/gelap"></button></div>
+    <div class="ro hide" id="roNote">Mode Manager: hanya melihat. Tiket tidak bisa diubah.</div>
+
+<!-- ---------- Dashboard ---------- -->
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:14px 0 20px}
+.stat{padding:18px 20px}
+.stat b{display:block;font-size:38px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:13.5px;font-weight:500}
+.stat.main{background:var(--p);border-color:var(--p);color:#fff}.stat.main span{color:#fff;opacity:.85}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.cols .card{padding:22px}
+.cols h3,.sec h3{font-size:17px;font-weight:800;margin-bottom:12px}
+.bar{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) 40px;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track{height:10px;border-radius:99px;background:var(--hover);overflow:hidden}
+.track div{height:100%;background:var(--p);border-radius:99px;transition:width .6s ease}
+.note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+</style>
+    <div class="view" id="v-dash">
+      <div class="stats" id="stats"></div>
+      <div class="cols">
+        <div class="card"><h3>Beban PIC</h3><div id="loadList"></div></div>
+        <div class="card"><h3>Tiket aktif per kategori</h3><div id="katList"></div></div>
+        <div class="card"><h3>Rating PIC</h3><div id="rateList"></div></div>
+      </div>
+    </div>
+
+<!-- ---------- Tiket ---------- -->
+<style>
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.tabs{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;flex-wrap:wrap}
+.tabs button{background:transparent;padding:7px 14px;min-height:36px;color:var(--muted)}
+.tabs button:hover{transform:none;background:var(--hover)}
+.tabs button.on{background:var(--p);color:#fff}
+.tabs em{font-style:normal;opacity:.75;margin-left:5px;font-size:12.5px}
+.bar2 input,.bar2 select{width:auto;flex:1 1 170px;border-radius:999px;padding:9px 16px}
+.bar2 select{flex:0 0 auto}
+.tcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;margin-bottom:10px;cursor:pointer;transition:transform .15s,border-color .15s}
+.tcard:hover{transform:translateY(-2px);border-color:var(--p)}
+.tcard .t1{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px}
+.tcard .no{font-weight:800}
+.tcard .ds{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tcard .meta{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inl{display:flex;gap:8px;align-items:center}
+.inl select{width:auto;padding:7px 12px;border-radius:999px;font-size:13.5px;background:var(--bg)}
+@media(max-width:760px){.tcard{grid-template-columns:1fr}}
+.empty{padding:48px;text-align:center;color:var(--muted)}
+</style>
+    <div class="view hide" id="v-tiket">
+      <div class="bar2">
+        <div class="tabs" id="tabs"></div>
+        <input id="fCari" type="search" placeholder="Cari tiket, pelapor, distributor…" aria-label="Cari">
+        <select id="fPri" aria-label="Filter prioritas"><option value="">Semua prioritas</option><option>Tinggi</option><option>Sedang</option><option>Rendah</option></select>
+      </div>
+      <div id="tList"></div>
+    </div>
+
+<!-- ---------- Panduan ---------- -->
+<style>
+.guides{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:14px}
+.guide{padding:18px;text-align:left;display:block;width:100%;border-radius:22px;font-weight:400;background:var(--card);border:1px solid var(--line)}
+.guide:hover{border-color:var(--p);transform:translateY(-2px)}
+.guide b{display:block;font-size:16px;margin:6px 0 4px}
+.form{padding:22px;display:grid;gap:10px;margin-top:16px}
+.form label{font-weight:600;font-size:14px}
+</style>
+    <div class="view hide" id="v-panduan">
+      <div class="bar2"><input id="gCari" type="search" placeholder="Cari panduan…" aria-label="Cari panduan"><button class="btn" id="gNew">+ Panduan baru</button></div>
+      <div class="guides" id="gList"></div>
+      <form class="card form hide" id="gForm">
+        <h3 id="gFormTitle" style="font-size:17px;font-weight:800">Panduan baru</h3>
+        <label>Judul<input id="gJudul" required placeholder="Cara reset password SFA"></label>
+        <label>Kategori<select id="gKat"></select></label>
+        <label>Isi panduan<textarea id="gIsi" required style="min-height:160px" placeholder="Tulis langkah-langkahnya, satu langkah per baris"></textarea></label>
+        <div style="display:flex;gap:8px"><button class="btn" type="submit">Simpan panduan</button><button class="ghost" type="button" id="gCancel">Batal</button></div>
+      </form>
+    </div>
+
+<!-- ---------- Template balasan ---------- -->
+<style>
+.tpl{padding:18px;margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.tpl p{margin:6px 0 0;white-space:pre-wrap;color:var(--muted);font-size:14px}
+</style>
+    <div class="view hide" id="v-template">
+      <p class="muted" style="margin:14px 0 0">Template dipakai bersama semua PIC. Tulis <b>{nama}</b> untuk nama pelapor dan <b>{pic}</b> untuk nama PIC, nanti terisi otomatis.</p>
+      <div id="tplList"></div>
+      <form class="card form" id="tForm">
+        <h3 style="font-size:17px;font-weight:800">Template baru</h3>
+        <label>Judul<input id="tJudul" required placeholder="Minta screenshot"></label>
+        <label>Isi<textarea id="tIsi" required placeholder="Halo {nama}, boleh kirim screenshot error-nya?"></textarea></label>
+        <div><button class="btn" type="submit">Simpan template</button></div>
+      </form>
+    </div>
+
+<!-- ---------- Laporan bulanan ---------- -->
+<style>
+.repHead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.repHead select{width:auto;border-radius:999px;padding:9px 16px}
+.sec{padding:22px;margin-top:18px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th,table.t td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+table.t th{color:var(--muted);font-weight:600;font-size:13px}
+.trend{display:flex;align-items:flex-end;gap:3px;height:120px;padding-top:8px}
+.trend div{flex:1;background:var(--p);border-radius:6px 6px 2px 2px;min-height:2px;position:relative}
+.trend div:hover::after{content:attr(data-l);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:11px;padding:2px 6px;border-radius:6px;white-space:nowrap}
+@media print{
+  body{background:#fff!important;color:#000}
+  #pic aside,.top button,.sample,.ro,.repHead button,.repHead select,#modal,#aModal,#toast{display:none!important}
+  #pic{display:block}.view{display:none!important}#v-laporan{display:block!important;padding:0}
+  .card{box-shadow:none;break-inside:avoid}.stat.main{background:#fff;color:#000;border:2px solid #000}.stat.main span{color:#000}
+}
+</style>
+    <div class="view hide" id="v-laporan">
+      <div class="repHead">
+        <select id="repBulan" aria-label="Pilih bulan"></select>
+        <button class="ghost" id="repXlsx">Download Excel</button>
+        <button class="ghost" id="repPdf">Download PDF</button>
+      </div>
+      <div class="stats" id="repStats"></div>
+      <div class="cols">
+        <div class="card"><h3>Tiket per kategori</h3><div id="repKat"></div></div>
+        <div class="card"><h3>10 distributor dengan tiket terbanyak</h3><div id="repDist"></div></div>
+      </div>
+      <div class="card sec"><h3>Tiket masuk per hari</h3><div class="trend" id="repTrend"></div><div class="note" id="repTrendNote"></div></div>
+      <div class="card sec"><h3>Kinerja PIC</h3><div style="overflow-x:auto"><table class="t" id="repPic"></table></div></div>
+    </div>
+
+<!-- ---------- Tim PIC ---------- -->
+<style>
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:14px 0}
+.person{padding:18px}
+.person .h{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.person .h .muted{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.addp{padding:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:10px;align-items:end;max-width:780px;margin-top:10px}
+@media(max-width:700px){.addp{grid-template-columns:1fr}}
+.addp label{font-weight:600;font-size:14px}
+</style>
+    <div class="view hide" id="v-tim">
+      <div class="people" id="people"></div>
+      <form class="card addp" id="addForm" data-edit>
+        <label>Nama PIC<input id="addNama" required placeholder="Andi" style="margin-top:6px"></label>
+        <label>Gmail<input id="addEmail" type="email" required placeholder="andi@gmail.com" style="margin-top:6px"></label>
+        <button class="btn" type="submit">Tambah PIC</button>
+      </form>
+      <h3 style="font-size:18px;font-weight:800;margin:28px 0 0">Manager <span class="muted" style="font-size:14px;font-weight:500">· hanya bisa melihat</span></h3>
+      <div class="people" id="managers"></div>
+      <form class="card addp" id="addMgr" data-edit>
+        <label>Nama manager<input id="mNama" required placeholder="Pak Hendra" style="margin-top:6px"></label>
+        <label>Gmail<input id="mEmail" type="email" required placeholder="hendra@gmail.com" style="margin-top:6px"></label>
+        <button class="btn" type="submit">Tambah manager</button>
+      </form>
+    </div>
+  </main>
+</section>
+
+<!-- ================= POP-UP DETAIL TIKET ================= -->
+<style>
+.ov{position:fixed;inset:0;background:rgba(10,14,25,.5);display:grid;place-items:center;padding:16px;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.open{opacity:1;pointer-events:auto}
+.ov>.card{width:100%;max-width:760px;max-height:92vh;overflow:auto;padding:26px;transform:scale(.96) translateY(8px);transition:transform .2s}
+.ov.open>.card{transform:none}
+.mHead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mHead h2{font-size:26px;font-weight:800}
+#mDesk{background:var(--bg);border-radius:16px;padding:14px 16px;margin:14px 0;white-space:pre-wrap}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:560px){.g3{grid-template-columns:1fr}}
+.g3 label{font-size:13px;font-weight:600;color:var(--muted)}
+.g3 select{margin-top:4px;padding:9px 12px}
+.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:14px 0}
+@media(max-width:560px){.info{grid-template-columns:1fr}}
+.info>div{border:1px solid var(--line);border-radius:16px;padding:12px 14px;font-size:14px}
+.info h4{margin:0 0 6px;font-size:13px;color:var(--muted)}
+.hist button{display:flex;justify-content:space-between;gap:8px;width:100%;background:none;padding:4px 0;min-height:0;font-weight:500;font-size:13.5px;text-align:left}
+.hist button:hover{transform:none;color:var(--p)}
+.konf{background:var(--p-soft);color:var(--p-ink);border-radius:16px;padding:16px;margin-top:14px}
+.konf p{margin:0 0 10px;font-weight:600}
+.stars{display:flex;gap:4px;margin:6px 0 10px}
+.stars button{background:transparent;min-height:0;padding:2px;font-size:30px;line-height:1;color:var(--line)}
+.stars button.on{color:var(--p)}.stars button:hover{transform:scale(1.12)}
+.rateBox{border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin-top:14px}
+.chat{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.chat h3{font-size:16px;font-weight:800;margin-bottom:6px}
+.msg{max-width:82%;padding:10px 14px;border-radius:18px;margin-top:8px;background:var(--hover);width:fit-content;white-space:pre-wrap}
+.msg small{display:block;font-size:12px;color:var(--muted);font-weight:600;white-space:normal}
+.msg.mine{margin-left:auto;background:var(--p);color:#fff;border-bottom-right-radius:6px}.msg.mine small{color:#fff;opacity:.8}
+.msg.other{border-bottom-left-radius:6px}
+.msg.sys{max-width:100%;width:100%;background:none;text-align:center;color:var(--muted);font-size:12.5px;padding:4px}
+.gref{display:flex;gap:10px;align-items:center;margin-top:6px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-weight:600;font-size:14px;text-align:left;width:100%}
+.chatTools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chatTools select{width:auto;border-radius:999px;padding:7px 14px;font-size:13.5px}
+.chatIn{display:flex;gap:8px;margin-top:8px;align-items:flex-end}
+.chatIn textarea{min-height:46px;border-radius:18px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .acts .danger{margin-right:auto}
+#aBody{white-space:pre-wrap;line-height:1.7;margin-top:14px}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:600;z-index:30;opacity:0;transition:.25s;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%)}
 </style>
-<div id="modal" class="hide" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-  <div id="mBox">
-    <h2 id="mTitle"></h2>
-    <div id="mInfo"></div>
+<div id="modal" class="ov" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="card">
+    <div class="mHead"><h2 id="mTitle"></h2><span id="mSt"></span><span id="mPr" class="pill"></span></div>
+    <div id="mInfo" class="muted" style="font-size:13.5px;margin-top:4px"></div>
     <div id="mDesk"></div>
-
-    <!-- Bagian khusus PIC -->
-    <div id="mPic" class="hide">
-      <div class="g2">
-        <div><label for="eKat">Kategori</label><select id="eKat"></select></div>
-        <div><label for="ePri">Prioritas</label><select id="ePri"></select></div>
-        <div><label for="ePic">PIC</label><select id="ePic"></select></div>
-        <div><label for="eSt">Status</label><select id="eSt"></select></div>
-      </div>
-      <label for="eSol">Solusi</label>
-      <textarea id="eSol" placeholder="Apa yang dilakukan untuk membereskan masalah ini"></textarea>
+    <div class="info" id="mPelapor"></div>
+    <div id="mPicBox" class="g3">
+      <label>Kategori<select id="eKat"></select></label>
+      <label>Prioritas<select id="ePri"><option>Tinggi</option><option>Sedang</option><option>Rendah</option></select></label>
+      <label>PIC<select id="ePic"></select></label>
     </div>
-
-    <!-- Bagian khusus pelapor: lihat status & konfirmasi -->
-    <div id="mLap" class="hide"></div>
-
+    <div id="mKonf"></div>
     <div class="chat">
-      <b>Komentar</b>
+      <h3>Percakapan</h3>
       <div id="chatList"></div>
-      <div class="chatIn">
-        <textarea id="chatTxt" placeholder="Tulis komentar…" aria-label="Komentar"></textarea>
-        <button class="btn" id="chatSend">Kirim</button>
+      <div id="chatBox">
+        <div class="chatTools" id="chatTools">
+          <select id="tplPick" aria-label="Pakai template balasan"></select>
+          <select id="gdPick" aria-label="Lampirkan panduan"></select>
+        </div>
+        <div class="chatIn"><textarea id="chatTxt" placeholder="Tulis pesan…" aria-label="Pesan"></textarea><button class="btn" id="chatSend">Kirim</button></div>
       </div>
     </div>
-
     <div class="acts">
-      <button class="danger hide" id="mDel">Hapus tiket</button>
-      <button class="btn2" id="mClose">Tutup</button>
-      <button class="btn hide" id="mSave">Simpan</button>
+      <button class="danger" id="mDel">Hapus tiket</button>
+      <button class="ghost" id="mClose">Tutup</button>
+      <button class="btn" id="mDone">Selesai</button>
     </div>
   </div>
 </div>
+<!-- Pop-up panduan -->
+<div id="aModal" class="ov" role="dialog" aria-modal="true" aria-labelledby="aTitle">
+  <div class="card" style="max-width:640px">
+    <span class="tag" id="aKat"></span>
+    <h2 id="aTitle" style="font-size:24px;font-weight:800;margin-top:10px"></h2>
+    <div id="aBody"></div>
+    <div class="acts"><button class="danger hide" id="aDel">Hapus</button><button class="ghost hide" id="aEdit">Ubah</button><button class="btn" id="aClose" style="margin-left:auto">Tutup</button></div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script>
 {
@@ -257,49 +424,64 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
 const SUPABASE_URL = "https://zanbvsndrexowhfkqquj.supabase.co";
 const SUPABASE_KEY = "sb_publishable_exkoBfz5eMm1ZvqeTmZbkg_ZG6XE-yl";
 
-/* 1. PILIHAN */
-const KATEGORI  = ["UFIT", "SFA", "Sistem / aplikasi lain", "Hardware & jaringan", "Akses & akun"];
-const PRIORITAS = ["Tinggi", "Sedang", "Rendah"];
-const STATUS    = ["Open", "In Progress", "Waiting", "Resolved", "Closed"];
-const AKTIF     = ["Open", "In Progress", "Waiting"];
+/* 1. PILIHAN (harus sama dengan aturan di database) */
+const JABATAN = ["Admin Distributor", "Salesman", "Supervisor"];
+const KATEGORI = ["UFIT", "SFA", "Unifam.Today", "Sistem / aplikasi lain", "Hardware & jaringan", "Akses & akun"];
+const KAT_JABATAN = {
+  "Admin Distributor": ["UFIT", "Hardware & jaringan", "Akses & akun", "Sistem / aplikasi lain"],
+  "Salesman":          ["SFA", "Akses & akun", "Hardware & jaringan"],
+  "Supervisor":        ["SFA", "UFIT", "Unifam.Today", "Akses & akun"]
+};
+const AKTIF = ["Queue", "On Progress"];
+const JAM = 3600000;
+
+/* 2. DATA DARI GUDANG (diisi saat masuk) */
+let PIC = [], MANAGER = [], DISTRIBUTOR = [], PANDUAN = [], TEMPLATE = [], tiket = [];
+let db = null, saya = null, hal = "dash", tab = "saya", buka = null, chat = [], kendala = false, editPanduan = null, gBuka = null, pingT = null, sudahLihat = null;
 
 /* ============================================================
-   ALAT BANTU KECIL
+   ALAT BANTU
    ============================================================ */
-const $ = s => document.querySelector(s);
+const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 const aman = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
-const waktu = v => new Date(v).getTime();
-const noTiket = t => "TKT-" + String(t.id).padStart(3, "0");
-const tgl = v => new Date(v).toLocaleDateString("id-ID", { day:"numeric", month:"short" });
+const ms = v => v ? new Date(v).getTime() : null;
+const noT = t => "TKT-" + String(t.no).padStart(3, "0");
+const isPIC = e => PIC.some(p => p.email === e), isMgr = e => MANAGER.some(m => m.email === e);
+const dist = kode => DISTRIBUTOR.find(d => d.kode === kode) || { nama:"–", kota:"–", kode:"" };
+const distLabel = d => `${d.nama} — ${d.kota}`;
+const kelas = s => s.replace(/ /g, "-");
+const online = p => p.last_seen && Date.now() - ms(p.last_seen) < 2 * 60000;
+function nama(email) {
+  if (!email) return "Belum ada"; if (email === "sistem") return "Sistem";
+  const o = [...PIC, ...MANAGER].find(x => x.email === email); if (o) return o.nama;
+  if (saya && email === saya.email) return saya.nama;
+  const t = tiket.find(x => x.pelapor === email); return (t && t.pelaporNama) || email;
+}
+const aktifDari = e => tiket.filter(t => t.pic === e && AKTIF.includes(t.status)).length;
+const bintang = n => "★".repeat(n) + "☆".repeat(5 - n);
+const fmt1 = x => x.toFixed(1).replace(".", ",");
+function ratingPIC(e, list) { const r = (list || tiket).filter(t => t.pic === e && t.rating); return r.length ? { rata: r.reduce((a, t) => a + t.rating, 0) / r.length, n: r.length } : null; }
+function lama(x) { const j = x / JAM; return j < 1 ? Math.max(1, Math.round(j * 60)) + " mnt" : j < 24 ? Math.round(j) + " jam" : fmt1(j / 24) + " hari"; }
+const umur = t => lama(Date.now() - t.dibuat) + " lalu";
 const jamTgl = v => new Date(v).toLocaleString("id-ID", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" });
-const kelas = s => aman(s).replace(/ /g, "-");
-function lama(ms) {
-  const j = ms / 3600000;
-  return j < 24 ? Math.max(1, Math.round(j)) + " jam" : (j / 24).toFixed(1).replace(".", ",") + " hari";
-}
-const durasi = t => t.resolved_at ? lama(waktu(t.resolved_at) - waktu(t.created_at)) : lama(Date.now() - waktu(t.created_at)) + " (jalan)";
-const opsi = (list, kosong) => (kosong !== undefined ? `<option value="">${kosong}</option>` : "") +
-  list.map(o => typeof o === "string" ? `<option>${aman(o)}</option>` : `<option value="${aman(o.email)}">${aman(o.nama)}</option>`).join("");
-let toastT;
-function kabar(pesan) {
-  $("#toast").textContent = pesan; $("#toast").classList.remove("hide");
-  clearTimeout(toastT); toastT = setTimeout(() => $("#toast").classList.add("hide"), 4000);
-}
+const inisial = n => String(n).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+const pillSt = s => `<span class="pill st-${kelas(s)}">${s === "Resolved" ? "Menunggu konfirmasi" : s}</span>`;
+const pillPr = p => `<span class="pill pr-${p}">${p === "Tinggi" ? "● " : ""}${p}</span>`;
+let toastT; function kabar(m) { $("#toast").textContent = m; $("#toast").classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => $("#toast").classList.remove("show"), 3500); }
+const gagal = (apa, e) => { kabar("Gagal " + apa + ": " + (e.message || e)); return true; };
+const bars = (rows, maks, label) => rows.map(([l, v]) => `<div class="bar"><span title="${aman(l)}">${aman(l)}</span><div class="track"><div style="width:${v / Math.max(1, maks) * 100}%"></div></div><span class="muted">${label ? label(v) : v}</span></div>`).join("");
+const tiketDari = r => ({ no:r.id, dibuat:ms(r.created_at), pelapor:r.pelapor_email, pelaporNama:r.pelapor_nama, distributor:r.distributor_kode, jabatan:r.jabatan || "–",
+  kategori:r.kategori, deskripsi:r.deskripsi, prioritas:r.prioritas || "Sedang", status:r.status, pic:r.pic_email || "", selesai:ms(r.resolved_at), rating:r.rating, ulasan:r.ulasan || "" });
 
 /* ============================================================
-   KONDISI SEKARANG
+   TEMA TERANG / GELAP
    ============================================================ */
-let db = null;
-let saya = null;        // { email, nama, pic: true/false }
-let PIC = [];           // daftar PIC dari gudang
-let tiket = [];         // tiket yang boleh dilihat (aturan kunci yang menyaring)
-let komentar = [];      // komentar tiket yang sedang dibuka
-let tab = "saya", buka = null, pingT = null;
-
-const namaPIC = email => (PIC.find(p => p.email === email) || {}).nama || (email ? email : "Belum ada");
-const isPIC = email => PIC.some(p => p.email === email);
-const online = p => p.last_seen && Date.now() - waktu(p.last_seen) < 2 * 60000;
-const aktifDari = email => tiket.filter(t => t.pic_email === email && AKTIF.includes(t.status)).length;
+const SUN = '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function setTema(t) { document.documentElement.dataset.theme = t; $$("[data-theme-btn]").forEach(b => b.innerHTML = t === "dark" ? SUN : MOON); try { localStorage.setItem("wdh-tema", t); } catch (e) {} }
+let awal = "light"; try { awal = localStorage.getItem("wdh-tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (e) {}
+setTema(awal);
+$$("[data-theme-btn]").forEach(b => b.onclick = () => setTema(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
 
 /* ============================================================
    LANGKAH 1: MASUK DENGAN GOOGLE
@@ -313,270 +495,443 @@ if (!window.supabase) {
     const { error } = await db.auth.signInWithOAuth({ provider:"google", options:{ redirectTo: location.origin + location.pathname } });
     if (error) $("#loginMsg").textContent = "Gagal masuk: " + error.message;
   };
-  db.auth.onAuthStateChange((_e, session) => { setTimeout(() => session ? mulai(session.user) : selesai(), 0); });
+  db.auth.onAuthStateChange((_e, session) => { setTimeout(() => session ? masuk(session.user) : keluar(), 0); });
 }
-
-async function mulai(user) {
-  if (saya && saya.email === user.email.toLowerCase()) return;
-  saya = { email: user.email.toLowerCase(), nama: user.user_metadata?.full_name || user.email, pic: false };
+async function masuk(user) {
+  const email = user.email.toLowerCase();
+  if (saya && saya.email === email) return;
+  saya = { email, nama: user.user_metadata?.full_name || email };
   $("#loginMsg").textContent = "Memuat data…";
-  await muatPIC();
-  saya.pic = isPIC(saya.email);
-  if (saya.pic) saya.nama = namaPIC(saya.email);
-
-  $("#login").classList.add("hide"); $("#app").classList.remove("hide");
-  $("#meName").textContent = saya.nama;
-  $("#meRole").textContent = saya.pic ? "PIC" : "Pelapor";
-  $("#myStatusBox").classList.toggle("hide", !saya.pic);
-  $("#pelapor").classList.toggle("hide", saya.pic);
-  $("#pic").classList.toggle("hide", !saya.pic);
-  if (saya.pic) {
-    $("#myStatus").value = PIC.find(p => p.email === saya.email).status;
-    db.rpc("ping"); pingT = setInterval(() => db.rpc("ping"), 60000);   // "absen" tiap 1 menit
-  }
-  await muatTiket();
+  await Promise.all([muatOrang(), muatDistributor(), muatPanduan()]);
+  saya.pic = isPIC(email); saya.mgr = !saya.pic && isMgr(email); saya.staf = saya.pic || saya.mgr;
+  if (saya.staf) saya.nama = nama(email);
+  await muatTiket(); sudahLihat = new Set(tiket.map(t => t.no));
+  if (saya.staf) await muatTemplate();
+  $("#login").classList.add("hide");
+  $("#pelapor").classList.toggle("hide", saya.staf);
+  $("#pic").classList.toggle("hide", !saya.staf);
+  $$("[data-name]").forEach(e => e.textContent = saya.nama);
+  $$("[data-av]").forEach(e => e.textContent = inisial(saya.nama));
+  if (saya.staf) {
+    $("#roleLbl").textContent = saya.mgr ? "Manager" : "PIC";
+    $("#myStatusBox").classList.toggle("hide", !saya.pic);
+    $("#roNote").classList.toggle("hide", !saya.mgr);
+    $$("[data-edit]").forEach(e => e.classList.toggle("hide", saya.mgr));
+    $("#gNew").classList.toggle("hide", saya.mgr);
+    if (saya.pic) { $("#myStatus").value = PIC.find(p => p.email === email).status; db.rpc("ping"); pingT = setInterval(() => db.rpc("ping"), 60000); }
+    susunMenu(); bukaHal("dash");
+  } else { $("#lapHome").classList.remove("hide"); $("#lapGuide").classList.add("hide"); gambar(); }
   dengarkan();
 }
-function selesai() {
-  saya = null; clearInterval(pingT); db.removeAllChannels();
-  $("#app").classList.add("hide"); $("#login").classList.remove("hide");
-  $("#loginMsg").textContent = "";
+function keluar() {
+  saya = null; clearInterval(pingT); if (db) db.removeAllChannels();
+  $("#pelapor").classList.add("hide"); $("#pic").classList.add("hide"); $("#login").classList.remove("hide"); $("#loginMsg").textContent = "";
 }
-$("#logout").onclick = () => db.auth.signOut();
+$$("[data-logout]").forEach(b => b.onclick = () => db.auth.signOut());
 
 /* ============================================================
    LANGKAH 2: AMBIL DATA DARI GUDANG
    ============================================================ */
-async function muatPIC() {
-  const { data, error } = await db.from("pic").select("*").order("nama");
-  if (error) return kabar("Gagal memuat PIC: " + error.message);
-  PIC = data;
+async function muatOrang() {
+  const [a, b] = await Promise.all([db.from("pic").select("*").order("nama"), db.from("manager").select("*").order("nama")]);
+  if (a.error) gagal("memuat PIC", a.error); else PIC = a.data;
+  if (b.error) gagal("memuat manager", b.error); else MANAGER = b.data;
 }
+async function muatDistributor() {
+  const { data, error } = await db.from("distributor").select("*").order("kota");
+  if (error) return gagal("memuat distributor", error); DISTRIBUTOR = data;
+  $("#distList").innerHTML = DISTRIBUTOR.map(d => `<option value="${aman(distLabel(d))}">`).join("");
+}
+async function muatPanduan() { const { data, error } = await db.from("panduan").select("*").order("judul"); if (error) return gagal("memuat panduan", error); PANDUAN = data; }
+async function muatTemplate() { const { data, error } = await db.from("template").select("*").order("id"); if (error) return gagal("memuat template", error); TEMPLATE = data; }
 async function muatTiket() {
-  const { data, error } = await db.from("tickets").select("*").order("created_at", { ascending:false });
-  if (error) return kabar("Gagal memuat tiket: " + error.message);
-  tiket = data; gambar();
-  if (buka) { buka = tiket.find(t => t.id === buka.id) || null; if (buka) await muatKomentar(); else tutup(); }
+  const { data, error } = await db.from("tickets").select("*").order("created_at", { ascending:false }).limit(5000);
+  if (error) return gagal("memuat tiket", error); tiket = data.map(tiketDari);
 }
-async function muatKomentar() {
-  const { data, error } = await db.from("comments").select("*").eq("ticket_id", buka.id).order("created_at");
-  if (error) return kabar("Gagal memuat komentar: " + error.message);
-  komentar = data; gambarChat();
+async function muatChat() {
+  if (!buka) return;
+  const { data, error } = await db.from("comments").select("*").eq("ticket_id", buka.no).order("created_at");
+  if (error) return gagal("memuat percakapan", error);
+  chat = data.map(r => ({ dari: r.is_system ? "sistem" : r.author_email, isi: r.isi, waktu: ms(r.created_at), panduan: r.panduan_id }));
+  gambarChat();
 }
+async function segarkan() { await muatTiket(); gambar(); if (buka) { const t = tiket.find(x => x.no === buka.no); if (t) bukaTiket(t.no, true); else tutupModal(); } }
 /* Layar ikut berubah kalau ada perubahan dari orang lain */
 function dengarkan() {
-  let jeda;
-  const ulang = () => { clearTimeout(jeda); jeda = setTimeout(async () => { await muatPIC(); await muatTiket(); }, 300); };
+  let j1, j2;
+  const ulang = () => { clearTimeout(j1); j1 = setTimeout(segarkan, 300); };
+  const orang = () => { clearTimeout(j2); j2 = setTimeout(async () => { await muatOrang(); gambar(); }, 300); };
   db.channel("semua")
     .on("postgres_changes", { event:"*", schema:"public", table:"tickets" }, ulang)
-    .on("postgres_changes", { event:"*", schema:"public", table:"pic" }, ulang)
-    .on("postgres_changes", { event:"INSERT", schema:"public", table:"comments" }, p => { if (buka && p.new.ticket_id === buka.id) muatKomentar(); })
+    .on("postgres_changes", { event:"*", schema:"public", table:"pic" }, orang)
+    .on("postgres_changes", { event:"*", schema:"public", table:"manager" }, orang)
+    .on("postgres_changes", { event:"*", schema:"public", table:"panduan" }, async () => { await muatPanduan(); gambar(); })
+    .on("postgres_changes", { event:"*", schema:"public", table:"template" }, async () => { if (saya && saya.staf) { await muatTemplate(); gambar(); } })
+    .on("postgres_changes", { event:"INSERT", schema:"public", table:"comments" }, p => { if (buka && p.new.ticket_id === buka.no) muatChat(); })
     .subscribe();
-  setInterval(() => { if (saya && saya.pic) gambar(); }, 60000);   // perbarui tanda online
+  setInterval(() => { if (saya && saya.staf) gambar(); }, 60000);   // perbarui tanda online & umur tiket
 }
+function gambar() { if (!saya) return; saya.staf ? gambarStaf() : gambarPelapor(); }
 
 /* ============================================================
-   LANGKAH 3: GAMBAR LAYAR
+   TAMPILAN PELAPOR
    ============================================================ */
-function gambar() { if (!saya) return; saya.pic ? gambarPIC() : gambarPelapor(); }
+$("#lapJab").innerHTML = JABATAN.map(j => `<option>${j}</option>`).join("");
+function isiKategori() { const j = $("#lapJab").value; $("#lapKat").innerHTML = KAT_JABATAN[j].map(k => `<option>${k}</option>`).join("");
+  $("#katNote").textContent = "Pilihan kategori menyesuaikan jabatan " + j + "."; }
+$("#lapJab").onchange = isiKategori; isiKategori();
 
-/* ---------- Pelapor ---------- */
-$("#lapKat").innerHTML = opsi(KATEGORI);
+/* Saran panduan saat mengetik */
+function cariPanduan(teks, maks) {
+  const kata = teks.toLowerCase().split(/[^a-z0-9.]+/).filter(w => w.length > 3);
+  if (!kata.length) return [];
+  return PANDUAN.map(g => { const isi = (g.judul + " " + g.isi).toLowerCase(); return [g, kata.filter(w => isi.includes(w)).length]; })
+    .filter(x => x[1] >= 2).sort((a, b) => b[1] - a[1]).slice(0, maks || 3).map(x => x[0]);
+}
+let saranT;
+$("#lapDesk").oninput = () => { clearTimeout(saranT); saranT = setTimeout(() => {
+  const s = cariPanduan($("#lapDesk").value);
+  $("#saran").innerHTML = s.length ? `<div class="saran"><b>Mungkin panduan ini bisa membantu</b>${s.map(g => `<button type="button" data-g="${g.id}">📘 ${aman(g.judul)}</button>`).join("")}<div class="muted" style="font-size:12.5px;margin-top:8px">Kalau belum terjawab, lanjutkan kirim laporan.</div></div>` : "";
+  $$("#saran [data-g]").forEach(b => b.onclick = () => bukaPanduan(+b.dataset.g));
+}, 300); };
 $("#lapForm").onsubmit = async e => {
   e.preventDefault();
-  const tombol = e.target.querySelector("button"); tombol.disabled = true;
-  const { data, error } = await db.from("tickets")
-    .insert({ kategori: $("#lapKat").value, deskripsi: $("#lapDesk").value.trim(), pelapor_email: saya.email })
-    .select().single();
+  const d = DISTRIBUTOR.find(x => distLabel(x) === $("#lapDist").value.trim()), desk = $("#lapDesk").value.trim();
+  if (!d) { $("#lapErr").textContent = "Pilih distributor dari daftar yang muncul saat mengetik."; return $("#lapDist").focus(); }
+  if (desk.length < 10) { $("#lapErr").textContent = "Jelaskan error-nya minimal 10 karakter."; return $("#lapDesk").focus(); }
+  $("#lapErr").textContent = "";
+  const tombol = e.target.querySelector("[type=submit]"); tombol.disabled = true;
+  const { data, error } = await db.from("tickets").insert({ pelapor_email: saya.email, distributor_kode: d.kode, jabatan: $("#lapJab").value, kategori: $("#lapKat").value, deskripsi: desk }).select().single();
   tombol.disabled = false;
-  if (error) return kabar("Gagal mengirim: " + error.message);
-  $("#lapDesk").value = "";
-  $("#lapOk").textContent = `Terkirim sebagai ${noTiket(data)}` + (data.pic_email ? `, ditangani ${namaPIC(data.pic_email)}.` : ". Menunggu PIC.");
-  muatTiket();
+  if (error) { $("#lapErr").textContent = "Gagal mengirim: " + error.message; return; }
+  $("#lapDesk").value = ""; $("#saran").innerHTML = "";
+  $("#lapOk").textContent = `Terkirim sebagai ${noT({ no:data.id })}`; setTimeout(() => $("#lapOk").textContent = "", 5000);
+  segarkan();
 };
+["#lapDist","#lapDesk"].forEach(s => $(s).addEventListener("input", () => $("#lapErr").textContent = ""));
 function gambarPelapor() {
-  const milik = tiket.filter(t => t.pelapor_email === saya.email);
+  const milik = tiket.filter(t => t.pelapor === saya.email);
   $("#myTickets").innerHTML = milik.length ? milik.map(t => `
-    <button class="tk" data-id="${t.id}">
-      <div class="top"><b>${noTiket(t)}</b><span class="pill s-${kelas(t.status)}">${aman(t.status)}</span>
-        <span class="muted" style="font-size:14px">${aman(t.kategori)} · ${tgl(t.created_at)} · PIC: ${aman(namaPIC(t.pic_email))}</span></div>
+    <button class="tk" data-no="${t.no}">
+      <div class="row"><b>${noT(t)}</b>${pillSt(t.status)}<span class="muted" style="font-size:13px">${aman(t.kategori)} · ${umur(t)} · PIC ${aman(nama(t.pic))}</span></div>
       ${aman(t.deskripsi)}
-      ${t.status === "Resolved" ? `<div class="ask">PIC bilang sudah beres. Klik untuk konfirmasi.</div>` : ""}
-    </button>`).join("") : `<p class="muted">Belum ada laporan.</p>`;
-  document.querySelectorAll(".tk").forEach(b => b.onclick = () => bukaTiket(+b.dataset.id));
+      ${t.status === "Resolved" ? `<div class="ask">PIC menandai masalah ini selesai. Buka untuk konfirmasi.</div>` : ""}
+    </button>`).join("") : `<p class="muted">Belum ada laporan. Laporan yang kamu kirim akan muncul di sini.</p>`;
+  $$(".tk").forEach(b => b.onclick = () => bukaTiket(+b.dataset.no));
+  if (!$("#lapGuide").classList.contains("hide")) gambarPanduanPelapor();
 }
-
-/* ---------- PIC ---------- */
-$("#fStatus").innerHTML = opsi(STATUS, "Semua status");
-$("#fStatus").onchange = () => gambar();
-$("#fCari").oninput = () => gambar();
-$("#myStatus").onchange = async () => {
-  const { error } = await db.from("pic").update({ status: $("#myStatus").value }).eq("email", saya.email);
-  if (error) kabar("Gagal mengubah status: " + error.message);
-};
-
-function cocokTab(t, k) {
-  if (k === "saya")   return t.pic_email === saya.email;
-  if (k === "antre")  return !t.pic_email && AKTIF.includes(t.status);
-  if (k === "konfir") return t.status === "Resolved";
-  return true;
+$("#lapPanduanBtn").onclick = () => { $("#lapHome").classList.add("hide"); $("#lapGuide").classList.remove("hide"); gambarPanduanPelapor(); };
+$("#lapBack").onclick = () => { $("#lapGuide").classList.add("hide"); $("#lapHome").classList.remove("hide"); };
+const kartuPanduan = g => `<button class="guide" data-g="${g.id}"><span class="tag">${aman(g.kategori)}</span><b>${aman(g.judul)}</b><span class="muted" style="font-size:13.5px">${aman(g.isi.split("\n")[0])}</span></button>`;
+function gambarPanduanPelapor() {
+  $("#lapGuideList").innerHTML = `<div class="card" style="padding:24px"><h3>Panduan</h3><div class="guides">${PANDUAN.map(kartuPanduan).join("") || '<p class="muted">Belum ada panduan.</p>'}</div></div>`;
+  $$("#lapGuideList [data-g]").forEach(b => b.onclick = () => bukaPanduan(+b.dataset.g));
 }
-function gambarPIC() {
-  const daftarTab = [["saya","Tiket saya"], ["semua","Semua"], ["antre","Belum ada PIC"], ["konfir","Menunggu konfirmasi"]];
-  $("#tabs").innerHTML = daftarTab.map(([k, l]) =>
-    `<button data-t="${k}" class="${tab === k ? "on" : ""}">${l}<i>${tiket.filter(t => cocokTab(t, k)).length}</i></button>`).join("");
-  document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; gambar(); });
-
-  const st = $("#fStatus").value, cari = $("#fCari").value.toLowerCase();
-  const tampil = tiket.filter(t => cocokTab(t, tab))
-    .filter(t => !st || t.status === st)
-    .filter(t => !cari || [noTiket(t), t.deskripsi, t.kategori, namaPIC(t.pic_email), t.pelapor_nama, t.pelapor_email].join(" ").toLowerCase().includes(cari));
-  $("#rows").innerHTML = tampil.map(t => `
-    <tr data-id="${t.id}">
-      <td class="no" data-l="No">${noTiket(t)}</td>
-      <td data-l="Tanggal">${tgl(t.created_at)}</td>
-      <td data-l="Pelapor">${aman(t.pelapor_nama || t.pelapor_email)}</td>
-      <td data-l="Kategori">${aman(t.kategori)}</td>
-      <td data-l="Masalah">${aman(t.deskripsi)}</td>
-      <td data-l="Prioritas"><span class="pill p-${aman(t.prioritas || "")}">${aman(t.prioritas || "Belum")}</span></td>
-      <td data-l="Status"><span class="pill s-${kelas(t.status)}">${aman(t.status)}</span></td>
-      <td data-l="PIC">${aman(namaPIC(t.pic_email))}</td>
-      <td data-l="Durasi">${durasi(t)}</td>
-    </tr>`).join("");
-  $("#empty").classList.toggle("hide", tampil.length > 0);
-  document.querySelectorAll("#rows tr").forEach(r => r.onclick = () => bukaTiket(+r.dataset.id));
-
-  // Ringkasan
-  const n = s => tiket.filter(t => t.status === s).length;
-  const beres = tiket.filter(t => t.resolved_at);
-  const rata = beres.length ? beres.reduce((a, t) => a + (waktu(t.resolved_at) - waktu(t.created_at)), 0) / beres.length : null;
-  $("#stats").innerHTML = [
-    ["Open", n("Open"), "hot"], ["In Progress", n("In Progress")], ["Waiting", n("Waiting")],
-    ["Menunggu konfirmasi", n("Resolved")], ["Closed", n("Closed")], ["Rata-rata beres", rata === null ? "–" : lama(rata)]
-  ].map(([l, v, c]) => `<div class="stat ${c || ""}"><b>${v}</b><span>${l}</span></div>`).join("");
-
-  // Beban PIC
-  const maks = Math.max(1, ...PIC.map(p => aktifDari(p.email)));
-  $("#people").innerHTML = PIC.map(p => {
-    const a = aktifDari(p.email), on = online(p);
-    return `<div class="pp">
-      <span><span class="dot ${on ? "on" : ""}" title="${on ? "Online" : "Offline"}"></span><b>${aman(p.nama)}</b></span>
-      <span class="pill k-${aman(p.status)}">${aman(p.status)}</span>
-      <small>${a} tiket aktif · ${on ? "online" : "offline"}
-        ${p.email !== saya.email ? ` · <button class="rm" data-rm="${aman(p.email)}">hapus</button>` : ""}</small>
-      <div class="load"><div style="width:${a / maks * 100}%"></div></div>
-    </div>`;
-  }).join("");
-  document.querySelectorAll("[data-rm]").forEach(b => b.onclick = async () => {
-    if (b.textContent !== "yakin?") { b.textContent = "yakin?"; return; }
-    const { error } = await db.from("pic").delete().eq("email", b.dataset.rm);
-    if (error) kabar("Gagal menghapus PIC: " + error.message);
-    else kabar("PIC dihapus. Tiket aktifnya pindah ke tab Belum ada PIC.");
-  });
-}
-$("#addForm").onsubmit = async e => {
-  e.preventDefault();
-  const { error } = await db.from("pic").insert({ email: $("#addEmail").value.trim().toLowerCase(), nama: $("#addNama").value.trim(), status:"Libur" });
-  if (error) return kabar("Gagal menambah PIC: " + error.message);
-  e.target.reset(); kabar("PIC ditambahkan dengan status Libur. Ia bisa mengubahnya jadi Siap sendiri.");
-};
-
-/* Download CSV (bisa dibuka di Excel) */
-$("#csvBtn").onclick = () => {
-  const kol = ["No","Tanggal lapor","Pelapor","Email pelapor","Kategori","Masalah","Prioritas","Status","PIC","Tanggal beres","Durasi","Solusi"];
-  const baris = tiket.map(t => [noTiket(t), jamTgl(t.created_at), t.pelapor_nama, t.pelapor_email, t.kategori, t.deskripsi, t.prioritas || "",
-    t.status, namaPIC(t.pic_email), t.resolved_at ? jamTgl(t.resolved_at) : "", t.resolved_at ? lama(waktu(t.resolved_at) - waktu(t.created_at)) : "", t.solusi]);
-  const csv = [kol, ...baris].map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type:"text/csv" }));
-  a.download = "webdesk-helper-tiket.csv"; a.click();
-};
 
 /* ============================================================
-   LANGKAH 4: JENDELA DETAIL TIKET
+   TAMPILAN PIC & MANAGER
    ============================================================ */
-$("#eKat").innerHTML = opsi(KATEGORI);
-$("#ePri").innerHTML = opsi(PRIORITAS, "Belum ditentukan");
-$("#eSt").innerHTML  = opsi(STATUS);
-
-async function bukaTiket(id) {
-  buka = tiket.find(t => t.id === id);
-  const t = buka;
-  $("#mTitle").textContent = noTiket(t);
-  $("#mInfo").textContent = `Dilaporkan ${t.pelapor_nama || t.pelapor_email} · ${jamTgl(t.created_at)}` + (saya.pic ? "" : ` · ${t.kategori}`);
-  $("#mDesk").textContent = t.deskripsi;
-
-  // PIC: semua kolom bisa diubah. Closed hanya lewat konfirmasi pelapor / otomatis 5 hari.
-  $("#mPic").classList.toggle("hide", !saya.pic);
-  $("#mSave").classList.toggle("hide", !saya.pic);
-  $("#mDel").classList.toggle("hide", !saya.pic);
-  $("#mDel").textContent = "Hapus tiket";
-  if (saya.pic) {
-    $("#ePic").innerHTML = opsi(PIC, "Belum ada");
-    $("#eKat").value = t.kategori; $("#ePri").value = t.prioritas || ""; $("#ePic").value = t.pic_email || "";
-    $("#eSt").value = t.status; $("#eSol").value = t.solusi || "";
-    [...$("#eSt").options].forEach(o => o.disabled = o.value === "Closed" && t.status !== "Closed");
-  }
-
-  // Pelapor: lihat status, solusi, dan konfirmasi
-  $("#mLap").classList.toggle("hide", saya.pic);
-  if (!saya.pic) {
-    $("#mLap").innerHTML = `
-      <p><span class="pill s-${kelas(t.status)}">${aman(t.status)}</span> · PIC: <b>${aman(namaPIC(t.pic_email))}</b></p>
-      ${t.solusi ? `<p><b>Solusi:</b> ${aman(t.solusi)}</p>` : ""}
-      ${t.status === "Resolved" ? `<div class="konf">
-        <p>PIC menandai masalah ini sudah beres. Benar sudah beres?</p>
-        <div class="row"><button class="btn" id="kYa">Sudah beres</button><button class="btn2" id="kTidak">Masih ada kendala</button></div>
-        <div id="kAlasan" class="hide"><label for="kTxt">Kendalanya apa?</label><textarea id="kTxt"></textarea>
-          <div class="row"><button class="danger" id="kKirim">Kembalikan ke PIC</button></div></div>
-        <p class="muted" style="font-size:13px;margin-top:8px;font-weight:400">Kalau tidak dikonfirmasi, tiket otomatis ditutup setelah 5 hari.</p>
-      </div>` : ""}`;
-    if (t.status === "Resolved") {
-      $("#kYa").onclick = () => konfirmasi(true);
-      $("#kTidak").onclick = () => { $("#kAlasan").classList.remove("hide"); $("#kTxt").focus(); };
-      $("#kKirim").onclick = () => { if ($("#kTxt").value.trim()) konfirmasi(false, $("#kTxt").value.trim()); else $("#kTxt").focus(); };
-    }
-  }
-  komentar = []; gambarChat();
-  $("#modal").classList.remove("hide");
-  await muatKomentar();
+const IK = {
+  dash:'<rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/>',
+  tiket:'<path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v8a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z"/><path d="M9 6v12"/>',
+  panduan:'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>',
+  template:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+  laporan:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  tim:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>'
+};
+const MENU = { dash:"Dashboard", tiket:"Tiket", panduan:"Panduan", template:"Template balasan", laporan:"Laporan", tim:"Tim PIC" };
+function susunMenu() {
+  const daftar = saya.mgr ? ["dash","tiket","laporan","tim"] : ["dash","tiket","panduan","template","laporan","tim"];
+  $("#navList").innerHTML = daftar.map(k => `<button class="nav" data-go="${k}"><svg class="i" viewBox="0 0 24 24">${IK[k]}</svg>${MENU[k]}${k === "tiket" ? '<i id="navCount"></i>' : ""}</button>`).join("");
+  $$("[data-go]").forEach(b => b.onclick = () => bukaHal(b.dataset.go));
 }
-async function konfirmasi(beres, alasan) {
-  const { error } = await db.rpc("konfirmasi", { p_ticket: buka.id, p_beres: beres, p_alasan: alasan || null });
-  if (error) return kabar("Gagal: " + error.message);
-  kabar(beres ? "Terima kasih, tiket ditutup." : "Tiket dikembalikan ke PIC.");
-  await muatTiket(); if (buka) bukaTiket(buka.id);
+function bukaHal(h) {
+  hal = h; $("#pageTitle").textContent = MENU[h];
+  $$("[data-go]").forEach(b => b.classList.toggle("on", b.dataset.go === h));
+  Object.keys(MENU).forEach(k => $("#v-" + k).classList.toggle("hide", k !== h));
+  if (h === "tiket" && saya.mgr && tab === "saya") tab = "semua";
+  gambar(); if (h === "dash") hitungNaik("#stats"); if (h === "laporan") hitungNaik("#repStats");
+}
+function gambarStaf() {
+  const n = saya.pic ? tiket.filter(t => t.pic === saya.email && AKTIF.includes(t.status)).length : 0;
+  if ($("#navCount")) { $("#navCount").textContent = n || ""; $("#navCount").classList.toggle("hide", !n); }
+  ({ dash:gambarDash, tiket:gambarTiket, panduan:gambarPanduan, template:gambarTemplate, laporan:gambarLaporan, tim:gambarTim })[hal]();
+}
+function hitungNaik(sel) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  $$(sel + " b").forEach(el => { if (!el.dataset.n) return; const akhir = +el.dataset.n, mulai = performance.now(), desimal = el.dataset.d === "1";
+    const langkah = now => { const p = Math.min(1, (now - mulai) / 700), v = akhir * (1 - Math.pow(1 - p, 3)); el.textContent = desimal ? fmt1(v) : Math.round(v); if (p < 1) requestAnimationFrame(langkah); };
+    requestAnimationFrame(langkah); });
+}
+const statCard = ([l, v, c, d]) => `<div class="card stat ${c || ""}"><b data-n="${typeof v === "number" ? v : ""}" data-d="${d ? 1 : 0}">${typeof v === "number" ? (d ? fmt1(v) : v) : v}</b><span>${l}</span></div>`;
+
+/* ---------- Dashboard ---------- */
+function gambarDash() {
+  const n = s => tiket.filter(t => t.status === s).length, r = tiket.filter(t => t.rating), rr = r.length ? r.reduce((a, t) => a + t.rating, 0) / r.length : null;
+  $("#stats").innerHTML = [["Queue", n("Queue"), "main"], ["On Progress", n("On Progress")], ["Menunggu konfirmasi", n("Resolved")],
+    ["Closed bulan ini", tiket.filter(t => t.status === "Closed" && new Date(t.dibuat).getMonth() === new Date().getMonth() && new Date(t.dibuat).getFullYear() === new Date().getFullYear()).length],
+    ["Rating rata-rata ★", rr === null ? "–" : rr, "", 1]].map(statCard).join("");
+  const mx = Math.max(1, ...PIC.map(x => aktifDari(x.email)));
+  $("#loadList").innerHTML = (PIC.map(p => `<div class="bar"><span><span class="dot ${online(p) ? "on" : ""}"></span> <b>${aman(p.nama)}</b></span><div class="track"><div style="width:${aktifDari(p.email) / mx * 100}%"></div></div><span class="muted">${aktifDari(p.email)}</span></div>`).join("") || `<p class="muted">Belum ada PIC.</p>`) + `<p class="note">Angka = tiket aktif (Queue + On Progress)</p>`;
+  const ak = tiket.filter(t => t.status !== "Closed"), kr = KATEGORI.map(k => [k, ak.filter(t => t.kategori === k).length]);
+  $("#katList").innerHTML = bars(kr, Math.max(...kr.map(x => x[1])));
+  const rp = PIC.map(p => [p.nama, ratingPIC(p.email)]).filter(x => x[1]).sort((a, b) => b[1].rata - a[1].rata);
+  $("#rateList").innerHTML = rp.length ? bars(rp.map(([n, r]) => [n, r.rata]), 5, fmt1) + `<p class="note">Dari bintang 1–5 yang diberikan pelapor</p>` : `<p class="muted">Belum ada rating.</p>`;
+}
+
+/* ---------- Tiket ---------- */
+function cocok(t, k) {
+  if (k === "saya")   return t.pic === saya.email && t.status !== "Closed";
+  if (k === "antre")  return !t.pic && AKTIF.includes(t.status);
+  if (k === "konfir") return t.status === "Resolved";
+  if (k === "tutup")  return t.status === "Closed";
+  return t.status !== "Closed";
+}
+$("#fCari").oninput = () => gambar(); $("#fPri").onchange = () => gambar();
+function gambarTiket() {
+  const tabs = saya.mgr ? [["semua","Aktif"], ["konfir","Menunggu konfirmasi"], ["tutup","Closed"]] : [["saya","Tiket saya"], ["semua","Semua aktif"], ["antre","Belum ada PIC"], ["konfir","Menunggu konfirmasi"], ["tutup","Closed"]];
+  $("#tabs").innerHTML = tabs.map(([k, l]) => `<button data-t="${k}" class="${tab === k ? "on" : ""}">${l}<em>${tiket.filter(t => cocok(t, k)).length}</em></button>`).join("");
+  $$("[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; gambar(); });
+  const cari = $("#fCari").value.toLowerCase(), pr = $("#fPri").value, urutPr = { Tinggi:0, Sedang:1, Rendah:2 };
+  const list = tiket.filter(t => cocok(t, tab)).filter(t => !pr || t.prioritas === pr)
+    .filter(t => !cari || [noT(t), t.deskripsi, t.kategori, nama(t.pelapor), nama(t.pic), dist(t.distributor).nama, dist(t.distributor).kota].join(" ").toLowerCase().includes(cari))
+    .sort((a, b) => tab === "tutup" ? b.dibuat - a.dibuat : (urutPr[a.prioritas] - urutPr[b.prioritas]) || (b.dibuat - a.dibuat)).slice(0, 100);
+  const boleh = saya.pic && tab !== "tutup";
+  $("#tList").innerHTML = list.length ? list.map(t => { const ds = dist(t.distributor); return `
+    <div class="card tcard ${sudahLihat.has(t.no) ? "" : "flash"}" data-no="${t.no}">
+      <div>
+        <div class="t1"><span class="no">${noT(t)}</span>${pillSt(t.status)}${pillPr(t.prioritas)}<span class="tag">${aman(t.jabatan)}</span></div>
+        <div class="ds">${aman(t.deskripsi)}</div>
+        <div class="meta">${aman(nama(t.pelapor))} · ${aman(ds.nama)}, ${aman(ds.kota)} · ${aman(t.kategori)} · ${umur(t)}${t.rating ? ` · <span class="rate">★ ${t.rating}</span>` : ""}</div>
+      </div>
+      <div class="inl" data-stop>
+        <select data-pic="${t.no}" aria-label="PIC" ${boleh ? "" : "disabled"}><option value="">Belum ada PIC</option>${PIC.map(p => `<option value="${aman(p.email)}" ${p.email === t.pic ? "selected" : ""}>${aman(p.nama)}</option>`).join("")}</select>
+        <select data-pr="${t.no}" aria-label="Prioritas" ${boleh ? "" : "disabled"}>${["Tinggi","Sedang","Rendah"].map(p => `<option ${p === t.prioritas ? "selected" : ""}>${p}</option>`).join("")}</select>
+      </div>
+    </div>`; }).join("") : `<div class="card empty">Tidak ada tiket di sini.</div>`;
+  list.forEach(t => sudahLihat.add(t.no));
+  $$(".tcard").forEach(c => c.onclick = e => { if (!e.target.closest("[data-stop]")) bukaTiket(+c.dataset.no); });
+  $$("[data-pic]").forEach(s => s.onchange = () => ubahTiket(+s.dataset.pic, { pic_email: s.value || null }, s.value ? "Tiket dipindahkan ke " + nama(s.value) : "Tiket dikembalikan ke antrean"));
+  $$("[data-pr]").forEach(s => s.onchange = () => ubahTiket(+s.dataset.pr, { prioritas: s.value }, "Prioritas diubah"));
+}
+async function ubahTiket(no, isi, pesan) {
+  const { error } = await db.from("tickets").update(isi).eq("id", no);
+  if (error) return gagal("menyimpan", error);
+  kabar(pesan || "Tersimpan"); segarkan();
+}
+
+/* ---------- Panduan ---------- */
+$("#gKat").innerHTML = KATEGORI.map(k => `<option>${k}</option>`).join("");
+$("#gCari").oninput = () => gambar();
+function gambarPanduan() {
+  const q = $("#gCari").value.toLowerCase(), list = PANDUAN.filter(g => !q || (g.judul + g.isi + g.kategori).toLowerCase().includes(q));
+  $("#gList").innerHTML = list.length ? list.map(kartuPanduan).join("") : `<div class="card empty">Belum ada panduan yang cocok.</div>`;
+  $$("#gList [data-g]").forEach(b => b.onclick = () => bukaPanduan(+b.dataset.g));
+}
+$("#gNew").onclick = () => { editPanduan = null; $("#gFormTitle").textContent = "Panduan baru"; $("#gForm").reset(); $("#gForm").classList.remove("hide"); $("#gJudul").focus(); };
+$("#gCancel").onclick = () => $("#gForm").classList.add("hide");
+$("#gForm").onsubmit = async e => {
+  e.preventDefault();
+  const isi = { judul: $("#gJudul").value.trim(), kategori: $("#gKat").value, isi: $("#gIsi").value.trim(), updated_at: new Date().toISOString() };
+  const { error } = editPanduan ? await db.from("panduan").update(isi).eq("id", editPanduan) : await db.from("panduan").insert(isi);
+  if (error) return gagal("menyimpan panduan", error);
+  $("#gForm").classList.add("hide"); kabar("Panduan disimpan"); await muatPanduan(); gambar();
+};
+function bukaPanduan(id) {
+  const g = PANDUAN.find(x => x.id === id); if (!g) return kabar("Panduan sudah dihapus"); gBuka = g;
+  $("#aKat").textContent = g.kategori; $("#aTitle").textContent = g.judul; $("#aBody").textContent = g.isi;
+  const ubah = saya && saya.pic && hal === "panduan" && !$("#pic").classList.contains("hide");
+  $("#aEdit").classList.toggle("hide", !ubah); $("#aDel").classList.toggle("hide", !ubah); $("#aDel").textContent = "Hapus";
+  $("#aModal").classList.add("open");
+}
+$("#aClose").onclick = () => $("#aModal").classList.remove("open");
+$("#aModal").onclick = e => { if (e.target.id === "aModal") $("#aModal").classList.remove("open"); };
+$("#aEdit").onclick = () => { editPanduan = gBuka.id; $("#aModal").classList.remove("open"); $("#gFormTitle").textContent = "Ubah panduan";
+  $("#gJudul").value = gBuka.judul; $("#gKat").value = gBuka.kategori; $("#gIsi").value = gBuka.isi; $("#gForm").classList.remove("hide"); $("#gJudul").focus(); };
+$("#aDel").onclick = async () => { if ($("#aDel").textContent !== "Klik lagi untuk hapus") { $("#aDel").textContent = "Klik lagi untuk hapus"; return; }
+  const { error } = await db.from("panduan").delete().eq("id", gBuka.id); if (error) return gagal("menghapus panduan", error);
+  $("#aModal").classList.remove("open"); kabar("Panduan dihapus"); await muatPanduan(); gambar(); };
+
+/* ---------- Template balasan ---------- */
+function gambarTemplate() {
+  $("#tplList").innerHTML = TEMPLATE.map(t => `<div class="card tpl"><div><b>${aman(t.judul)}</b><p>${aman(t.isi)}</p></div><button class="link" data-rmt="${t.id}">Hapus</button></div>`).join("") || `<p class="muted">Belum ada template.</p>`;
+  $$("[data-rmt]").forEach(b => b.onclick = async () => { if (b.textContent !== "Klik lagi untuk hapus") { b.textContent = "Klik lagi untuk hapus"; return; }
+    const { error } = await db.from("template").delete().eq("id", +b.dataset.rmt); if (error) return gagal("menghapus template", error);
+    kabar("Template dihapus"); await muatTemplate(); gambar(); });
+}
+$("#tForm").onsubmit = async e => { e.preventDefault();
+  const { error } = await db.from("template").insert({ judul: $("#tJudul").value.trim(), isi: $("#tIsi").value.trim() }); if (error) return gagal("menyimpan template", error);
+  e.target.reset(); kabar("Template disimpan"); await muatTemplate(); gambar(); };
+
+/* ---------- Laporan bulanan ---------- */
+const BULAN = d => new Date(d).toLocaleDateString("id-ID", { month:"long", year:"numeric" });
+const kunciBulan = d => { const x = new Date(d); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0"); };
+$("#repBulan").onchange = () => { gambar(); hitungNaik("#repStats"); };
+function dataBulan() {
+  const k = $("#repBulan").value, list = tiket.filter(t => kunciBulan(t.dibuat) === k);
+  const beres = list.filter(t => t.selesai), r = list.filter(t => t.rating);
+  return { k, list, beres, rata: beres.length ? beres.reduce((a, t) => a + (t.selesai - t.dibuat), 0) / beres.length : 0, rating: r.length ? r.reduce((a, t) => a + t.rating, 0) / r.length : 0 };
+}
+function gambarLaporan() {
+  const kunci = [...new Set([kunciBulan(Date.now()), ...tiket.map(t => kunciBulan(t.dibuat))])].sort().reverse(), pilih = $("#repBulan").value || kunci[0];
+  $("#repBulan").innerHTML = kunci.map(k => `<option value="${k}" ${k === pilih ? "selected" : ""}>${BULAN(k + "-01T00:00")}</option>`).join("");
+  const B = dataBulan();
+  $("#repStats").innerHTML = [["Tiket masuk", B.list.length, "main"], ["Selesai", B.beres.length], ["Rata-rata selesai (jam)", Math.round(B.rata / JAM)], ["Rating rata-rata ★", B.rating, "", 1], ["Distributor melapor", new Set(B.list.map(t => t.distributor).filter(Boolean)).size]].map(statCard).join("");
+  const kr = KATEGORI.map(k => [k, B.list.filter(t => t.kategori === k).length]);
+  $("#repKat").innerHTML = bars(kr, Math.max(...kr.map(x => x[1])));
+  const dr = DISTRIBUTOR.map(d => [`${d.kota} · ${d.nama}`, B.list.filter(t => t.distributor === d.kode).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  $("#repDist").innerHTML = dr.length ? bars(dr, dr[0][1]) : `<p class="muted">Belum ada data.</p>`;
+  const [th, bl] = B.k.split("-").map(Number), jml = new Date(th, bl, 0).getDate();
+  const per = Array.from({ length: jml }, (_, i) => B.list.filter(t => new Date(t.dibuat).getDate() === i + 1).length), mx = Math.max(1, ...per);
+  $("#repTrend").innerHTML = per.map((v, i) => `<div style="height:${v / mx * 100}%" data-l="${i + 1}: ${v} tiket"></div>`).join("");
+  $("#repTrendNote").textContent = `Tanggal 1–${jml}. Arahkan kursor ke batang untuk melihat jumlah.`;
+  $("#repPic").innerHTML = `<tr><th>PIC</th><th>Tiket ditangani</th><th>Selesai</th><th>Rata-rata selesai</th><th>Rating</th></tr>` + PIC.map(p => {
+    const l = B.list.filter(t => t.pic === p.email), s = l.filter(t => t.selesai), r = ratingPIC(p.email, B.list);
+    return `<tr><td><b>${aman(p.nama)}</b></td><td>${l.length}</td><td>${s.length}</td><td>${s.length ? lama(s.reduce((a, t) => a + (t.selesai - t.dibuat), 0) / s.length) : "–"}</td><td>${r ? `<span class="rate">★ ${fmt1(r.rata)}</span> <span class="muted">(${r.n})</span>` : "–"}</td></tr>`; }).join("");
+}
+$("#repPdf").onclick = () => { try { window.print(); } catch (e) { kabar("Gunakan Ctrl+P lalu pilih Save as PDF"); } };
+$("#repXlsx").onclick = () => {
+  const B = dataBulan(), judul = "Laporan WebDesk Helper " + BULAN(B.k + "-01T00:00");
+  const ringkas = [[judul], [], ["Tiket masuk", B.list.length], ["Selesai", B.beres.length], ["Rata-rata selesai (jam)", Math.round(B.rata / JAM)], ["Rating rata-rata", +B.rating.toFixed(2)]];
+  const perPic = [["PIC","Tiket ditangani","Selesai","Rating rata-rata","Jumlah rating"], ...PIC.map(p => { const l = B.list.filter(t => t.pic === p.email), r = ratingPIC(p.email, B.list); return [p.nama, l.length, l.filter(t => t.selesai).length, r ? +r.rata.toFixed(2) : "", r ? r.n : 0]; })];
+  const perDist = [["Kode","Distributor","Kota","Jumlah tiket"], ...DISTRIBUTOR.map(d => [d.kode, d.nama, d.kota, B.list.filter(t => t.distributor === d.kode).length]).filter(x => x[3]).sort((a, b) => b[3] - a[3])];
+  const semua = [["No","Tanggal lapor","Pelapor","Email pelapor","Jabatan","Distributor","Kota","Kategori","Masalah","Prioritas","Status","PIC","Tanggal selesai","Durasi (jam)","Rating","Ulasan"],
+    ...B.list.map(t => { const d = dist(t.distributor); return [noT(t), jamTgl(t.dibuat), nama(t.pelapor), t.pelapor, t.jabatan, d.nama, d.kota, t.kategori, t.deskripsi, t.prioritas, t.status, nama(t.pic), t.selesai ? jamTgl(t.selesai) : "", t.selesai ? Math.round((t.selesai - t.dibuat) / JAM) : "", t.rating || "", t.ulasan || ""]; })];
+  const nmFile = "webdesk-helper-laporan-" + B.k;
+  if (window.XLSX) {
+    const wb = XLSX.utils.book_new();
+    [["Ringkasan", ringkas], ["Per PIC", perPic], ["Per distributor", perDist], ["Daftar tiket", semua]].forEach(([n, d]) => XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(d), n));
+    XLSX.writeFile(wb, nmFile + ".xlsx");
+  } else {
+    const csv = semua.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type:"text/csv" })); a.download = nmFile + ".csv"; a.click();
+  }
+  kabar("Laporan diunduh");
+};
+
+/* ---------- Tim PIC & Manager ---------- */
+$("#myStatus").onchange = async () => {
+  const { error } = await db.from("pic").update({ status: $("#myStatus").value }).eq("email", saya.email);
+  if (error) return gagal("mengubah status", error); kabar("Status diubah ke " + $("#myStatus").value); await muatOrang(); segarkan();
+};
+function gambarTim() {
+  $("#people").innerHTML = PIC.map(p => { const r = ratingPIC(p.email), on = online(p); return `
+    <div class="card person">
+      <div class="h"><span class="av">${aman(inisial(p.nama))}</span><div style="flex:1;min-width:0"><b>${aman(p.nama)}</b><div class="muted" style="font-size:12.5px">${aman(p.email)}</div></div>
+        <span class="pill ${p.status === "Siap" ? "st-Queue" : p.status === "Sibuk" ? "st-On-Progress" : "st-Closed"}">${aman(p.status)}</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:13.5px"><span><span class="dot ${on ? "on" : ""}"></span> ${on ? "Online" : "Offline"}</span><span>${aktifDari(p.email)} tiket aktif</span></div>
+      <div style="margin-top:6px;font-size:13.5px">${r ? `<span class="rate">★ ${fmt1(r.rata)}</span> <span class="muted">dari ${r.n} rating</span>` : `<span class="muted">Belum ada rating</span>`}</div>
+      ${saya.pic && p.email !== saya.email ? `<div style="margin-top:10px;text-align:right"><button class="link" data-rm="${aman(p.email)}">Hapus PIC</button></div>` : ""}
+    </div>`; }).join("");
+  $("#managers").innerHTML = MANAGER.map(m => `<div class="card person"><div class="h"><span class="av">${aman(inisial(m.nama))}</span><div style="flex:1;min-width:0"><b>${aman(m.nama)}</b><div class="muted" style="font-size:12.5px">${aman(m.email)}</div></div><span class="pill st-Closed">Manager</span></div>
+    ${saya.pic ? `<div style="text-align:right"><button class="link" data-rmm="${aman(m.email)}">Hapus manager</button></div>` : ""}</div>`).join("") || `<p class="muted">Belum ada manager.</p>`;
+  const hapus = (attr, tabel, pesan) => $$(`[${attr}]`).forEach(b => b.onclick = async () => {
+    if (b.textContent !== "Klik lagi untuk hapus") { b.textContent = "Klik lagi untuk hapus"; return; }
+    const { error } = await db.from(tabel).delete().eq("email", b.getAttribute(attr)); if (error) return gagal("menghapus", error);
+    kabar(pesan); await muatOrang(); segarkan(); });
+  hapus("data-rm", "pic", "PIC dihapus. Tiket aktifnya pindah ke tab Belum ada PIC.");
+  hapus("data-rmm", "manager", "Manager dihapus");
+}
+async function tambahOrang(tabel, isi, form, pesan) {
+  if (isPIC(isi.email) || isMgr(isi.email)) return kabar("Email ini sudah terdaftar");
+  const { error } = await db.from(tabel).insert(isi); if (error) return gagal("menambah", error);
+  form.reset(); kabar(pesan); await muatOrang(); gambar();
+}
+$("#addForm").onsubmit = e => { e.preventDefault(); tambahOrang("pic", { email: $("#addEmail").value.trim().toLowerCase(), nama: $("#addNama").value.trim(), status:"Libur" }, e.target, "PIC ditambahkan dengan status Libur"); };
+$("#addMgr").onsubmit = e => { e.preventDefault(); tambahOrang("manager", { email: $("#mEmail").value.trim().toLowerCase(), nama: $("#mNama").value.trim() }, e.target, "Manager ditambahkan"); };
+
+/* ============================================================
+   POP-UP DETAIL TIKET
+   ============================================================ */
+$("#eKat").innerHTML = KATEGORI.map(k => `<option>${k}</option>`).join("");
+async function bukaTiket(no, segar) {
+  const t = tiket.find(x => x.no === no); if (!t) return; const ganti = !buka || buka.no !== no; buka = t;
+  const pic = saya.pic, staf = saya.staf, tutup = t.status === "Closed", d = dist(t.distributor);
+  if (ganti) { kendala = false; $("#chatTxt").value = ""; $("#chatTxt").placeholder = "Tulis pesan…"; }
+  $("#mTitle").textContent = noT(t);
+  $("#mSt").innerHTML = pillSt(t.status);
+  $("#mPr").className = "pill pr-" + t.prioritas; $("#mPr").textContent = (t.prioritas === "Tinggi" ? "● " : "") + t.prioritas; $("#mPr").classList.toggle("hide", !staf);
+  $("#mInfo").textContent = `${t.kategori} · ${jamTgl(t.dibuat)} · PIC ${nama(t.pic)}`;
+  $("#mDesk").textContent = t.deskripsi;
+  // Info & riwayat pelapor (PIC & manager)
+  $("#mPelapor").classList.toggle("hide", !staf);
+  if (staf) { const riwayat = tiket.filter(x => x.pelapor === t.pelapor && x.no !== t.no);
+    $("#mPelapor").innerHTML = `<div><h4>Pelapor</h4><b>${aman(nama(t.pelapor))}</b> · ${aman(t.jabatan)}<br><span class="muted" style="font-size:13px">${aman(t.pelapor)}</span><br>${aman(d.nama)}<br><span class="muted">${aman(d.kota)} · ${aman(d.kode)}</span></div>
+      <div class="hist"><h4>Riwayat tiket pelapor (${riwayat.length})</h4>${riwayat.slice(0, 4).map(x => `<button data-h="${x.no}"><span>${noT(x)} · ${aman(x.deskripsi)}</span><span class="muted">${x.status}</span></button>`).join("") || `<span class="muted">Belum pernah melapor sebelumnya.</span>`}</div>`;
+    $$("[data-h]").forEach(b => b.onclick = () => bukaTiket(+b.dataset.h)); }
+  // Pengaturan
+  $("#mPicBox").classList.toggle("hide", !staf);
+  if (staf) { $("#ePic").innerHTML = `<option value="">Belum ada PIC</option>` + PIC.map(p => `<option value="${aman(p.email)}">${aman(p.nama)}</option>`).join("");
+    $("#eKat").value = t.kategori; $("#ePri").value = t.prioritas; $("#ePic").value = t.pic || "";
+    ["#eKat","#ePri","#ePic"].forEach(s => $(s).disabled = tutup || !pic); }
+  $("#mDone").classList.toggle("hide", !(pic && t.status === "On Progress"));
+  $("#mDel").classList.toggle("hide", !pic); $("#mDel").textContent = "Hapus tiket";
+  $("#chatBox").classList.toggle("hide", tutup || saya.mgr);
+  $("#chatTools").classList.toggle("hide", !pic);
+  if (pic) {
+    $("#tplPick").innerHTML = `<option value="">Pakai template balasan…</option>` + TEMPLATE.map(x => `<option value="${x.id}">${aman(x.judul)}</option>`).join("");
+    $("#gdPick").innerHTML = `<option value="">Lampirkan panduan…</option>` + PANDUAN.map(x => `<option value="${x.id}">${aman(x.judul)}</option>`).join("");
+  }
+  // Konfirmasi pelapor
+  const pemilik = !staf && t.pelapor === saya.email;
+  $("#mKonf").innerHTML = (pemilik && t.status === "Resolved") ? `<div class="konf"><p>${aman(nama(t.pic))} menandai masalah ini selesai. Apakah sudah beres?</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="kYa">Sudah beres</button><button class="ghost" id="kTidak" style="background:var(--card)">Masih ada kendala</button></div>
+      <p style="font-weight:400;font-size:13px;margin:10px 0 0">Jika tidak dikonfirmasi, tiket otomatis ditutup setelah 5 hari.</p></div>`
+    : (pic && t.status === "Queue") ? `<div class="konf" style="font-weight:600">Tiket ini otomatis menjadi On Progress saat kamu mengirim pesan pertama di Percakapan.</div>` : "";
+  if ($("#kYa")) { $("#kYa").onclick = () => formRating(t); $("#kTidak").onclick = () => { kendala = true; $("#chatTxt").focus(); $("#chatTxt").placeholder = "Jelaskan kendala yang masih terjadi, lalu klik Kirim…"; }; }
+  if (t.rating) $("#mKonf").innerHTML += `<div class="rateBox"><b>Rating dari pelapor</b><div class="rate" style="font-size:20px;margin:4px 0">${bintang(t.rating)}</div>${t.ulasan ? `<div class="muted">"${aman(t.ulasan)}"</div>` : ""}</div>`;
+  if (ganti) { chat = []; gambarChat(); }
+  $("#modal").classList.add("open");
+  if (ganti || segar) muatChat();
+}
+function formRating(t) {
+  let nilai = 0;
+  $("#mKonf").innerHTML = `<div class="konf"><p>Bagaimana pelayanan ${aman(nama(t.pic))}?</p>
+    <div class="stars" id="stars">${[1,2,3,4,5].map(n => `<button type="button" data-s="${n}" aria-label="${n} bintang">★</button>`).join("")}</div>
+    <textarea id="ulasan" placeholder="Ulasan singkat (opsional)" style="min-height:64px;background:var(--card)"></textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center"><button class="btn" id="kirimRating">Kirim & tutup tiket</button><button class="link" id="tanpaRating">Tutup tanpa rating</button></div>
+    <div class="err" id="ratingErr"></div></div>`;
+  const tandai = n => $$("#stars button").forEach(b => b.classList.toggle("on", +b.dataset.s <= n));
+  $$("#stars button").forEach(b => { b.onclick = () => { nilai = +b.dataset.s; tandai(nilai); $("#ratingErr").textContent = ""; }; b.onmouseenter = () => tandai(+b.dataset.s); b.onmouseleave = () => tandai(nilai); });
+  const tutupTiket = async rating => {
+    const { error } = await db.rpc("konfirmasi", { p_ticket: t.no, p_beres: true, p_alasan: null, p_rating: rating || null, p_ulasan: rating ? $("#ulasan").value.trim() : null });
+    if (error) return gagal("menutup tiket", error); kabar("Terima kasih, tiket ditutup."); segarkan(); };
+  $("#kirimRating").onclick = () => { if (!nilai) { $("#ratingErr").textContent = "Pilih bintang dulu, atau klik Tutup tanpa rating."; return; } tutupTiket(nilai); };
+  $("#tanpaRating").onclick = () => tutupTiket(null);
 }
 function gambarChat() {
-  if (!buka) return;
-  $("#chatList").innerHTML = komentar.map(k => k.is_system
-    ? `<div class="msg sys">${aman(k.isi)} · ${jamTgl(k.created_at)}</div>`
-    : `<div class="msg ${isPIC(k.author_email) ? "pic" : ""}"><small>${aman(isPIC(k.author_email) ? namaPIC(k.author_email) : (buka.pelapor_nama || k.author_email))} · ${jamTgl(k.created_at)}</small>${aman(k.isi)}</div>`).join("")
-    || `<p class="muted" style="font-size:14px">Belum ada komentar.</p>`;
+  $("#chatList").innerHTML = chat.map(k => k.dari === "sistem" ? `<div class="msg sys">${aman(k.isi)} · ${jamTgl(k.waktu)}</div>`
+    : `<div class="msg ${k.dari === saya.email ? "mine" : "other"}"><small>${aman(nama(k.dari))} · ${jamTgl(k.waktu)}</small>${aman(k.isi)}${k.panduan ? `<button class="gref" data-gref="${k.panduan}">📘 ${aman((PANDUAN.find(g => g.id === k.panduan) || { judul:"Panduan" }).judul)}</button>` : ""}</div>`).join("")
+    || `<p class="muted" style="font-size:14px">Belum ada percakapan.</p>`;
+  $$("[data-gref]").forEach(b => b.onclick = () => bukaPanduan(+b.dataset.gref));
+  $("#chatList").lastElementChild?.scrollIntoView({ block:"nearest" });
 }
-$("#chatSend").onclick = async () => {
-  const isi = $("#chatTxt").value.trim(); if (!isi) return;
-  const { error } = await db.from("comments").insert({ ticket_id: buka.id, author_email: saya.email, isi });
-  if (error) return kabar("Gagal mengirim komentar: " + error.message);
-  $("#chatTxt").value = ""; muatKomentar();
-};
-$("#mSave").onclick = async () => {
-  const ubah = { kategori:$("#eKat").value, prioritas:$("#ePri").value || null, pic_email:$("#ePic").value || null,
-                 solusi:$("#eSol").value.trim(), status:$("#eSt").value };
-  const { error } = await db.from("tickets").update(ubah).eq("id", buka.id);
-  if (error) return kabar("Gagal menyimpan: " + error.message);
-  kabar("Tersimpan."); tutup(); muatTiket();
-};
-$("#mDel").onclick = async () => {
-  if ($("#mDel").textContent !== "Yakin hapus?") { $("#mDel").textContent = "Yakin hapus?"; return; }
-  const { error } = await db.from("tickets").delete().eq("id", buka.id);
-  if (error) return kabar("Gagal menghapus: " + error.message);
-  tutup(); muatTiket();
-};
-function tutup() { $("#modal").classList.add("hide"); buka = null; }
-$("#mClose").onclick = tutup;
-$("#modal").onclick = e => { if (e.target.id === "modal") tutup(); };
-document.addEventListener("keydown", e => { if (e.key === "Escape" && buka) tutup(); });
+$("#tplPick").onchange = () => { const x = TEMPLATE.find(t => t.id === +$("#tplPick").value); if (!x) return;
+  $("#chatTxt").value = x.isi.replaceAll("{nama}", nama(buka.pelapor)).replaceAll("{pic}", saya.nama); $("#tplPick").value = ""; $("#chatTxt").focus(); };
+$("#gdPick").onchange = () => { const g = PANDUAN.find(x => x.id === +$("#gdPick").value); if (!g) return; kirim("Silakan ikuti panduan berikut:", g.id); $("#gdPick").value = ""; };
+async function kirim(isi, panduanId) {
+  const t = buka, tombol = $("#chatSend"); tombol.disabled = true;
+  // Pelapor bilang masih ada kendala → kembali ke On Progress (lewat fungsi di database)
+  const { error } = (!saya.staf && t.status === "Resolved" && kendala)
+    ? await db.rpc("konfirmasi", { p_ticket: t.no, p_beres: false, p_alasan: isi })
+    : await db.from("comments").insert({ ticket_id: t.no, author_email: saya.email, isi, panduan_id: panduanId || null });
+  tombol.disabled = false;
+  if (error) return gagal("mengirim pesan", error);
+  kendala = false; $("#chatTxt").value = ""; $("#chatTxt").placeholder = "Tulis pesan…";
+  await muatChat(); segarkan();
+}
+$("#chatSend").onclick = () => { const isi = $("#chatTxt").value.trim(); if (!isi) return $("#chatTxt").focus(); kirim(isi); };
+$("#mDone").onclick = () => ubahTiket(buka.no, { status:"Resolved" }, "Ditandai selesai");
+$("#eKat").onchange = () => ubahTiket(buka.no, { kategori: $("#eKat").value });
+$("#ePri").onchange = () => ubahTiket(buka.no, { prioritas: $("#ePri").value });
+$("#ePic").onchange = () => ubahTiket(buka.no, { pic_email: $("#ePic").value || null }, $("#ePic").value ? "Tiket dipindahkan ke " + nama($("#ePic").value) : "Tiket dikembalikan ke antrean");
+$("#mDel").onclick = async () => { if ($("#mDel").textContent !== "Klik lagi untuk hapus") { $("#mDel").textContent = "Klik lagi untuk hapus"; return; }
+  const { error } = await db.from("tickets").delete().eq("id", buka.no); if (error) return gagal("menghapus tiket", error);
+  tutupModal(); kabar("Tiket dihapus"); segarkan(); };
+function tutupModal() { $("#modal").classList.remove("open"); buka = null; }
+$("#mClose").onclick = tutupModal;
+$("#modal").onclick = e => { if (e.target.id === "modal") tutupModal(); };
+document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if ($("#aModal").classList.contains("open")) $("#aModal").classList.remove("open"); else if (buka) tutupModal(); });
 }
 </script>
 </body>
