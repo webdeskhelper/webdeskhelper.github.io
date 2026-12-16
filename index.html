@@ -35,7 +35,14 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--p)}
 .st-On-Progress{background:var(--p-soft);color:var(--p-ink)}
 .st-Resolved{background:transparent;border:1px dashed var(--p);color:var(--p);padding:2px 10px}
 .st-Closed{background:transparent;border:1px solid var(--line);color:var(--muted);padding:2px 10px}
-.pr-Tinggi{color:var(--red)}.pr-Sedang{color:var(--ink)}.pr-Rendah{color:var(--muted)}
+.pr-Kritis{background:var(--red);color:#fff}.pr-Tinggi{color:var(--red)}.pr-Sedang{color:var(--ink)}.pr-Rendah{color:var(--muted)}
+.st-Cancelled{background:transparent;border:1px dotted var(--muted);color:var(--muted);padding:2px 10px}
+.sla{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600;background:var(--hover);color:var(--muted);white-space:nowrap}
+.sla.bad{background:var(--red-soft);color:var(--red)}.sla.ok{background:var(--p-soft);color:var(--p-ink)}
+.sub{font-size:13px;font-weight:500;color:var(--muted);margin-left:4px}
+.umum{display:flex;gap:12px;align-items:flex-start;border-radius:18px;padding:14px 16px;background:var(--p-soft);color:var(--p-ink);font-weight:500}
+.umum.penting{background:var(--p);color:#fff}
+.umum svg{margin-top:2px}.umum small{display:block;opacity:.8;font-size:12.5px;margin-top:2px}
 .tag{background:var(--hover);color:var(--muted);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:600}
 .rate{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--p)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block;opacity:.5}.dot.on{background:var(--ok);opacity:1}
@@ -120,6 +127,7 @@ svg.i{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-widt
       <button class="ghost" data-logout>Keluar</button></div>
   </div>
   <div class="wrap" id="lapHome">
+    <div id="lapUmum" style="display:grid;gap:10px"></div>
     <div class="card">
       <h3>Laporkan error</h3>
       <form id="lapForm" novalidate>
@@ -181,6 +189,35 @@ svg.i{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .stat{padding:18px 20px}
 .stat b{display:block;font-size:38px;font-weight:800;line-height:1;letter-spacing:-.02em}
 .stat span{color:var(--muted);font-size:13.5px;font-weight:500}
+.stat small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.stat.main small{color:#fff;opacity:.8}.stat.alert b{color:var(--red)}
+.cols2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
+@media(max-width:1000px){.cols2{grid-template-columns:1fr}}
+.cols2>.card{padding:22px}
+.mutu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mutu div{background:var(--bg);border-radius:16px;padding:12px 14px}
+.mutu b{display:block;font-size:24px;font-weight:800;line-height:1.1}
+.mutu span{font-size:12.5px;color:var(--muted)}
+.ul{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px}
+.ul.big{border-color:var(--red);background:var(--red-soft)}
+.ul b{display:block;font-size:14px}.ul .muted{font-size:12.5px}
+.ul .nos{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.ul .nos button{min-height:0;padding:2px 9px;font-size:12px;background:var(--card);border:1px solid var(--line)}
+.cols2 h3{font-size:17px;font-weight:800;margin-bottom:12px}
+.att2{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;text-align:left;background:transparent;border-radius:14px;padding:10px 12px;font-weight:400;border:1px solid var(--line);margin-bottom:8px}
+.att2:hover{border-color:var(--p);transform:none}
+.att2 .ds{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.att2 .why{grid-column:2/4;font-size:12.5px;color:var(--muted)}
+.stack{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--hover);gap:2px}
+.stack div{background:var(--p);transition:width .6s ease}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--p);margin-right:6px;vertical-align:-1px}
+.t14{display:flex;align-items:flex-end;gap:6px;height:130px;border-bottom:1px solid var(--line);padding-top:8px}
+.t14>div{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100%;position:relative}
+.t14 b{display:block;width:45%;max-width:12px;border-radius:4px 4px 1px 1px;min-height:2px;background:var(--p)}
+.t14 b.s{background:var(--muted);opacity:.55}
+.t14>div:hover::after{content:attr(data-l);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:11px;padding:2px 6px;border-radius:6px;white-space:nowrap;z-index:2}
+.t14x{display:flex;gap:6px;font-size:11px;color:var(--muted);margin-top:4px}.t14x span{flex:1;text-align:center}
 .stat.main{background:var(--p);border-color:var(--p);color:#fff}.stat.main span{color:#fff;opacity:.85}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
 .cols .card{padding:22px}
@@ -192,13 +229,41 @@ svg.i{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 </style>
     <div class="view" id="v-dash">
+      <div id="dashUmum" style="display:grid;gap:10px;margin-top:14px"></div>
       <div class="stats" id="stats"></div>
+      <div class="cols2">
+        <div class="card"><h3>Kejar hari ini <span class="sub">lewat SLA, belum dibalas, belum ada PIC, Kritis</span></h3><div id="attList"></div></div>
+        <div style="display:grid;gap:18px;align-content:start">
+          <div class="card" style="padding:22px"><h3>Mutu layanan <span class="sub">30 hari</span></h3><div class="mutu" id="mutu"></div></div>
+          <div class="card" style="padding:22px"><h3>PIC sekarang</h3><div id="loadList"></div></div>
+        </div>
+      </div>
       <div class="cols">
-        <div class="card"><h3>Beban PIC</h3><div id="loadList"></div></div>
-        <div class="card"><h3>Tiket aktif per kategori</h3><div id="katList"></div></div>
-        <div class="card"><h3>Rating PIC</h3><div id="rateList"></div></div>
+        <div class="card"><h3>Masalah berulang <span class="sub">7 hari</span></h3><div id="ulangList"></div></div>
+        <div class="card"><h3>Distributor paling sering lapor <span class="sub">30 hari</span></h3><div id="distTop"></div></div>
+        <div class="card"><h3>Panduan paling membantu <span class="sub">30 hari</span></h3><div id="gTop"></div></div>
       </div>
     </div>
+
+<!-- ---------- Kanban ---------- -->
+<style>
+.kan{display:grid;grid-template-columns:repeat(5,minmax(210px,1fr));gap:12px;overflow-x:auto;padding-bottom:10px}
+.kcol{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;min-height:260px;transition:border-color .15s,background .15s}
+.kcol.over{border-color:var(--p);background:var(--p-soft)}
+.kcol h4{margin:2px 4px 10px;display:flex;justify-content:space-between;font-size:14px}
+.kcol h4 span{color:var(--muted);font-weight:600}
+.kcard{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px;cursor:pointer;transition:transform .15s,border-color .15s}
+.kcard:hover{border-color:var(--p);transform:translateY(-2px)}
+.kcard[draggable=true]{cursor:grab}.kcard.drag{opacity:.4}
+.kcard .r1{display:flex;justify-content:space-between;gap:6px;align-items:center;margin-bottom:6px}
+.kcard .ds{font-weight:600;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.kcard .meta{font-size:12.5px;color:var(--muted);margin-top:4px}
+.kcard .r3{display:flex;justify-content:space-between;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.kcard .who2{display:flex;gap:6px;align-items:center;font-size:12.5px;font-weight:600}
+.kcard .who2 .av{width:24px;height:24px;font-size:11px}
+.kcard select{width:auto;padding:4px 10px;border-radius:999px;font-size:12.5px;background:var(--card)}
+.kempty{color:var(--muted);text-align:center;font-size:13px;padding:24px 0}
+</style>
 
 <!-- ---------- Tiket ---------- -->
 <style>
@@ -223,11 +288,16 @@ svg.i{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-widt
 </style>
     <div class="view hide" id="v-tiket">
       <div class="bar2">
+        <div class="tabs" id="mode" aria-label="Tampilan"><button data-mode="daftar">☰ Daftar</button><button data-mode="papan">▦ Papan</button></div>
         <div class="tabs" id="tabs"></div>
+        <div class="tabs hide" id="kTabs"></div>
         <input id="fCari" type="search" placeholder="Cari tiket, pelapor, distributor…" aria-label="Cari">
-        <select id="fPri" aria-label="Filter prioritas"><option value="">Semua prioritas</option><option>Tinggi</option><option>Sedang</option><option>Rendah</option></select>
+        <select id="fPri" aria-label="Filter prioritas"><option value="">Semua prioritas</option><option>Kritis</option><option>Tinggi</option><option>Sedang</option><option>Rendah</option></select>
+        <button class="btn" data-newt>+ Tiket</button>
       </div>
       <div id="tList"></div>
+      <p class="muted hide" id="kNote" style="font-size:13px;margin:0 0 10px">Geser kartu ke kolom lain untuk mengubah status, atau pakai pilihan “Pindah”.</p>
+      <div class="kan hide" id="kan"></div>
     </div>
 
 <!-- ---------- Panduan ---------- -->
@@ -325,6 +395,48 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px}
         <button class="btn" type="submit">Tambah manager</button>
       </form>
     </div>
+
+<!-- ---------- Pengaturan ---------- -->
+<style>
+#v-setelan .sec{margin-top:14px}
+#v-setelan input[type=number],#v-setelan select{width:96px;padding:8px 10px;border-radius:12px}
+#v-setelan .note{margin-top:0}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.days label{display:flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600;cursor:pointer}
+.days label:has(input:checked){background:var(--p-soft);border-color:var(--p);color:var(--p-ink)}
+.lrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.inrow{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:12px}
+.inrow label{font-size:13px;font-weight:600;color:var(--muted);display:grid;gap:4px}
+</style>
+    <div class="view hide" id="v-setelan">
+      <div class="card sec">
+        <h3>SLA per prioritas <span class="sub">janji waktu ke pelapor, dalam jam</span></h3>
+        <p class="note" id="slaNote"></p>
+        <div style="overflow-x:auto"><table class="t" id="slaTbl"></table></div>
+        <div style="margin-top:14px" data-edit><button class="btn" id="slaSave">Simpan SLA</button></div>
+        <p class="note">Tiket yang melewati batas <b>penyelesaian</b> ditandai “Lewat SLA” dan otomatis dieskalasi ke manager (muncul di “Perlu perhatian”). Jam SLA berhenti saat PIC menandai selesai.</p>
+      </div>
+      <div class="cols2" style="margin-top:18px">
+        <div class="card"><h3>Jam kerja</h3>
+          <div class="inrow" style="margin-top:0"><label>Mulai<select id="jMulai"></select></label><label>Selesai<select id="jSelesai"></select></label></div>
+          <div class="days" id="jHari"></div>
+          <div style="margin-top:14px" data-edit><button class="btn" id="jSave">Simpan jam kerja</button></div>
+        </div>
+        <div class="card"><h3>Hari libur <span class="sub">tidak dihitung dalam SLA</span></h3>
+          <div id="liburList"></div>
+          <form class="inrow" id="liburForm" data-edit><label>Tanggal<input type="date" id="lTgl" required style="width:170px"></label><label style="flex:1">Keterangan<input id="lNama" required placeholder="Hari Raya Natal"></label><button class="btn" type="submit">Tambah</button></form>
+        </div>
+      </div>
+      <div class="card sec">
+        <h3>Pengumuman <span class="sub">tampil di halaman pelapor & dashboard</span></h3>
+        <div id="umumList"></div>
+        <form class="inrow" id="umumForm" data-edit>
+          <label style="flex:1 1 320px">Isi pengumuman<input id="uIsi" required placeholder="UFIT sedang gangguan sejak 09.00, tim sedang menangani. Tidak perlu lapor ulang."></label>
+          <label>Jenis<select id="uJenis" style="width:130px"><option>Info</option><option>Penting</option></select></label>
+          <button class="btn" type="submit">Tampilkan</button>
+        </form>
+      </div>
+    </div>
   </main>
 </section>
 
@@ -387,11 +499,12 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px}
   <div class="card">
     <div class="mHead"><h2 id="mTitle"></h2><span id="mSt"></span><span id="mPr" class="pill"></span></div>
     <div id="mInfo" class="muted" style="font-size:13.5px;margin-top:4px"></div>
+    <div id="mSla" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"></div>
     <div id="mDesk"></div>
     <div class="info" id="mPelapor"></div>
     <div id="mPicBox" class="g3">
       <label>Kategori<select id="eKat"></select></label>
-      <label>Prioritas<select id="ePri"><option>Tinggi</option><option>Sedang</option><option>Rendah</option></select></label>
+      <label>Prioritas<select id="ePri"><option>Kritis</option><option>Tinggi</option><option>Sedang</option><option>Rendah</option></select></label>
       <label>PIC<select id="ePic"></select></label>
     </div>
     <div id="mKonf"></div>
@@ -413,6 +526,7 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px}
     </div>
     <div class="acts">
       <button class="danger" id="mDel">Hapus tiket</button>
+      <button class="ghost" id="mCancel">Batalkan tiket</button>
       <button class="ghost" id="mClose">Tutup</button>
       <button class="btn" id="mDone">Selesai</button>
     </div>
@@ -427,6 +541,33 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px}
     <div class="acts"><button class="danger hide" id="aDel">Hapus</button><button class="ghost hide" id="aEdit">Ubah</button><button class="btn" id="aClose" style="margin-left:auto">Tutup</button></div>
   </div>
 </div>
+<!-- Pop-up tiket baru (dicatat PIC dari WA / telepon) -->
+<div id="nModal" class="ov" role="dialog" aria-modal="true" aria-labelledby="nTitle">
+  <form class="card" id="nForm" novalidate style="max-width:680px">
+    <h2 id="nTitle" style="font-size:24px;font-weight:800">Catat tiket baru</h2>
+    <p class="muted" style="margin:4px 0 0;font-size:14px">Untuk laporan yang masuk lewat WhatsApp, telepon, atau email. Pelapor tetap bisa melihat tiket ini kalau masuk dengan Gmail yang sama.</p>
+    <div class="g2" style="margin-top:6px">
+      <label class="fl">Nama pelapor<input id="nNama" placeholder="Budi Santoso"></label>
+      <label class="fl">Gmail pelapor<input id="nEmail" type="email" placeholder="budi@gmail.com"></label>
+    </div>
+    <div class="g2">
+      <label class="fl">Distributor / cabang<input id="nDist" list="distList" placeholder="Ketik nama atau kota…" autocomplete="off"></label>
+      <label class="fl">Sumber<select id="nSumber"><option>WhatsApp</option><option>Telepon</option><option>Email</option><option>Langsung</option></select></label>
+    </div>
+    <div class="g2">
+      <label class="fl">Jabatan<select id="nJab"></select></label>
+      <label class="fl">Kategori<select id="nKat"></select></label>
+    </div>
+    <label class="fl">Error-nya apa?<textarea id="nDesk" placeholder="Tulis masalah sesuai yang disampaikan pelapor"></textarea></label>
+    <div class="g2">
+      <label class="fl">Prioritas<select id="nPri"><option value="">Otomatis (dari kata kunci)</option><option>Kritis</option><option>Tinggi</option><option>Sedang</option><option>Rendah</option></select></label>
+      <label class="fl">PIC<select id="nPic"></select></label>
+    </div>
+    <div class="err" id="nErr"></div>
+    <div class="acts" style="margin-top:6px"><button class="ghost" type="button" id="nBatal" style="margin-left:auto">Batal</button><button class="btn" type="submit">Simpan tiket</button></div>
+  </form>
+</div>
+<style>.fl{display:block;font-weight:600;font-size:14px;margin-top:12px}.fl input,.fl select,.fl textarea{margin-top:6px}</style>
 <div id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -450,10 +591,16 @@ const KAT_JABATAN = {
   "Supervisor":        ["SFA", "UFIT", "Unifam.Today", "Akses & akun"]
 };
 const AKTIF = ["Queue", "On Progress"];
+const SELESAI = ["Closed", "Cancelled"];          // tiket yang sudah tidak bisa diubah
+const PRIORITAS = ["Kritis", "Tinggi", "Sedang", "Rendah"];
+const HARI = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
+const ALASAN_BATAL = ["Laporan dobel (sudah ada tiket lain)", "Salah kirim / bukan masalah sistem", "Sudah beres sendiri sebelum ditangani", "Lainnya"];
 const JAM = 3600000;
 
 /* 2. DATA DARI GUDANG (diisi saat masuk) */
 let PIC = [], MANAGER = [], DISTRIBUTOR = [], PANDUAN = [], TEMPLATE = [], tiket = [];
+let SLA = {}, SET = { jam_mulai:8, jam_selesai:17, hari_kerja:[1,2,3,4,5,6] }, LIBUR = [], UMUM = [];   // pengaturan SLA
+let kTab = "semua", seret = null, mode = "daftar", PAKAI = [];   // PAKAI = panduan yang dikirim PIC di Percakapan
 let berkas = [], tautan = {};   // file yang akan dikirim; link sementara lampiran
 let db = null, saya = null, hal = "dash", tab = "saya", buka = null, chat = [], kendala = false, editPanduan = null, gBuka = null, pingT = null, sudahLihat = null;
 
@@ -484,12 +631,69 @@ const umur = t => lama(Date.now() - t.dibuat) + " lalu";
 const jamTgl = v => new Date(v).toLocaleString("id-ID", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" });
 const inisial = n => String(n).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join("").toUpperCase();
 const pillSt = s => `<span class="pill st-${kelas(s)}">${s === "Resolved" ? "Menunggu konfirmasi" : s}</span>`;
-const pillPr = p => `<span class="pill pr-${p}">${p === "Tinggi" ? "● " : ""}${p}</span>`;
+const pillPr = p => `<span class="pill pr-${p}">${p === "Kritis" ? "▲ " : p === "Tinggi" ? "● " : ""}${p}</span>`;
 let toastT; function kabar(m) { $("#toast").textContent = m; $("#toast").classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => $("#toast").classList.remove("show"), 3500); }
 const gagal = (apa, e) => { kabar("Gagal " + apa + ": " + (e.message || e)); return true; };
 const bars = (rows, maks, label) => rows.map(([l, v]) => `<div class="bar"><span title="${aman(l)}">${aman(l)}</span><div class="track"><div style="width:${v / Math.max(1, maks) * 100}%"></div></div><span class="muted">${label ? label(v) : v}</span></div>`).join("");
 const tiketDari = r => ({ no:r.id, dibuat:ms(r.created_at), pelapor:r.pelapor_email, pelaporNama:r.pelapor_nama, distributor:r.distributor_kode, jabatan:r.jabatan || "–",
-  kategori:r.kategori, deskripsi:r.deskripsi, prioritas:r.prioritas || "Sedang", status:r.status, pic:r.pic_email || "", selesai:ms(r.resolved_at), rating:r.rating, ulasan:r.ulasan || "" });
+  kategori:r.kategori, deskripsi:r.deskripsi, prioritas:r.prioritas || "Sedang", status:r.status, pic:r.pic_email || "", selesai:ms(r.resolved_at), rating:r.rating, ulasan:r.ulasan || "",
+  respon:ms(r.respon_at), tutup:ms(r.closed_at), sumber:r.sumber || "Web", dicatat:r.dibuat_oleh || "", alasanBatal:r.alasan_batal || "" });
+
+/* ============================================================
+   SLA = JANJI WAKTU
+   Dihitung dari jam kerja (misal Senin–Sabtu 08.00–17.00),
+   hari libur tidak dihitung. Prioritas tanpa "jam kerja" dihitung 24 jam.
+   ============================================================ */
+const tglKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const hariKerja = d => SET.hari_kerja.includes(d.getDay() || 7) && !LIBUR.some(l => l.tanggal === tglKey(d));
+const jamPerHari = () => Math.max(1, SET.jam_selesai - SET.jam_mulai);
+function durasiKerja(a, b, jk) {                    // lama waktu kerja di antara a dan b
+  if (!a || !b || b <= a) return 0; if (!jk) return b - a;
+  let tot = 0; const d = new Date(a); d.setHours(0, 0, 0, 0);
+  for (let i = 0; d.getTime() < b && i < 800; i++, d.setDate(d.getDate() + 1)) {
+    if (!hariKerja(d)) continue;
+    const m = new Date(d).setHours(SET.jam_mulai, 0, 0, 0), s = new Date(d).setHours(SET.jam_selesai, 0, 0, 0);
+    tot += Math.max(0, Math.min(s, b) - Math.max(m, a));
+  }
+  return tot;
+}
+function tambahKerja(a, jam, jk) {                  // kapan batas waktunya
+  let sisa = jam * JAM; if (!jk) return a + sisa;
+  const d = new Date(a); d.setHours(0, 0, 0, 0);
+  for (let i = 0; i < 800; i++, d.setDate(d.getDate() + 1)) {
+    if (!hariKerja(d)) continue;
+    const m = Math.max(new Date(d).setHours(SET.jam_mulai, 0, 0, 0), a), s = new Date(d).setHours(SET.jam_selesai, 0, 0, 0);
+    if (s <= m) continue; if (s - m >= sisa) return m + sisa; sisa -= s - m;
+  }
+  return a + jam * JAM;
+}
+let slaMemo = new Map();
+function sla(t) {
+  if (slaMemo.has(t.no)) return slaMemo.get(t.no);
+  const a = SLA[t.prioritas] || { respon_jam:9, selesai_jam:45, jam_kerja:true }, jk = a.jam_kerja, now = Date.now(), aktif = AKTIF.includes(t.status);
+  const batasR = tambahKerja(t.dibuat, +a.respon_jam, jk), batasS = tambahKerja(t.dibuat, +a.selesai_jam, jk);
+  const r = { jk, batasR, batasS, aktif, batal: t.status === "Cancelled" };
+  r.responDur = t.respon ? durasiKerja(t.dibuat, t.respon, jk) : null;
+  r.responTelat = t.respon ? t.respon > batasR : aktif && now > batasR;
+  r.menunggu = !t.respon && aktif ? durasiKerja(t.dibuat, now, jk) : null;
+  r.lewat = aktif && now > batasS;                                   // = dieskalasi ke manager
+  r.sisa = aktif ? (now <= batasS ? durasiKerja(now, batasS, jk) : -durasiKerja(batasS, now, jk)) : null;
+  r.tepat = t.selesai && !r.batal ? t.selesai <= batasS : null;
+  r.dur = t.selesai ? durasiKerja(t.dibuat, t.selesai, jk) : null;
+  slaMemo.set(t.no, r); return r;
+}
+function chipSla(t) {
+  const r = sla(t);
+  if (r.batal) return "";
+  if (r.lewat) return `<span class="sla bad">Lewat SLA ${lama(-r.sisa)}</span>`;
+  if (r.aktif) return `<span class="sla ${r.sisa < 0.25 * (SLA[t.prioritas]?.selesai_jam || 45) * JAM ? "bad" : ""}">Sisa ${lama(r.sisa)}</span>`;
+  if (r.tepat === true) return `<span class="sla ok">✓ Sesuai SLA</span>`;
+  if (r.tepat === false) return `<span class="sla bad">Selesai lewat SLA</span>`;
+  return "";
+}
+const chipRespon = t => { const r = sla(t); return r.menunggu !== null ? `<span class="sla ${r.responTelat ? "bad" : ""}">Menunggu respon ${lama(r.menunggu)}</span>` : ""; };
+const rata = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const hariLalu = n => Date.now() - n * 24 * JAM;
 
 /* ============================================================
    TEMA TERANG / GELAP
@@ -520,11 +724,11 @@ async function masuk(user) {
   if (saya && saya.email === email) return;
   saya = { email, nama: user.user_metadata?.full_name || email };
   $("#loginMsg").textContent = "Memuat data…";
-  await Promise.all([muatOrang(), muatDistributor(), muatPanduan()]);
+  await Promise.all([muatOrang(), muatDistributor(), muatPanduan(), muatSetelan()]);
   saya.pic = isPIC(email); saya.mgr = !saya.pic && isMgr(email); saya.staf = saya.pic || saya.mgr;
   if (saya.staf) saya.nama = nama(email);
   await muatTiket(); sudahLihat = new Set(tiket.map(t => t.no));
-  if (saya.staf) await muatTemplate();
+  if (saya.staf) await Promise.all([muatTemplate(), muatPakai()]);
   $("#login").classList.add("hide");
   $("#pelapor").classList.toggle("hide", saya.staf);
   $("#pic").classList.toggle("hide", !saya.staf);
@@ -536,6 +740,7 @@ async function masuk(user) {
     $("#roNote").classList.toggle("hide", !saya.mgr);
     $$("[data-edit]").forEach(e => e.classList.toggle("hide", saya.mgr));
     $("#gNew").classList.toggle("hide", saya.mgr);
+    $$("[data-newt]").forEach(b => b.classList.toggle("hide", !saya.pic));
     if (saya.pic) { $("#myStatus").value = PIC.find(p => p.email === email).status; absen(); pingT = setInterval(absen, 60000); }
     susunMenu(); bukaHal("dash");
   } else { $("#lapHome").classList.remove("hide"); $("#lapGuide").classList.add("hide"); gambar(); }
@@ -567,6 +772,18 @@ async function muatDistributor() {
   $("#distList").innerHTML = DISTRIBUTOR.map(d => `<option value="${aman(distLabel(d))}">`).join("");
 }
 async function muatPanduan() { const { data, error } = await db.from("panduan").select("*").order("judul"); if (error) return gagal("memuat panduan", error); PANDUAN = data; }
+async function muatSetelan() {
+  const [a, b, c, d] = await Promise.all([db.from("sla").select("*"), db.from("pengaturan").select("*").eq("id", 1),
+    db.from("libur").select("*").order("tanggal"), db.from("pengumuman").select("*").order("created_at", { ascending:false })]);
+  if (a.error) gagal("memuat SLA", a.error); else { SLA = {}; a.data.forEach(r => SLA[r.prioritas] = r); }
+  if (b.error) gagal("memuat jam kerja", b.error); else if (b.data[0]) SET = b.data[0];
+  if (c.error) gagal("memuat hari libur", c.error); else LIBUR = c.data;
+  if (d.error) gagal("memuat pengumuman", d.error); else UMUM = d.data;
+}
+async function muatPakai() {   // panduan yang pernah dikirim PIC (untuk "Panduan paling membantu")
+  const { data, error } = await db.from("comments").select("ticket_id,panduan_id,created_at").not("panduan_id", "is", null).order("created_at", { ascending:false }).limit(3000);
+  if (!error) PAKAI = data;
+}
 async function muatTemplate() { const { data, error } = await db.from("template").select("*").order("id"); if (error) return gagal("memuat template", error); TEMPLATE = data; }
 async function muatTiket() {
   const { data, error } = await db.from("tickets").select("*").order("created_at", { ascending:false }).limit(5000);
@@ -591,11 +808,17 @@ function dengarkan() {
     .on("postgres_changes", { event:"*", schema:"public", table:"manager" }, orang)
     .on("postgres_changes", { event:"*", schema:"public", table:"panduan" }, async () => { await muatPanduan(); gambar(); })
     .on("postgres_changes", { event:"*", schema:"public", table:"template" }, async () => { if (saya && saya.staf) { await muatTemplate(); gambar(); } })
-    .on("postgres_changes", { event:"INSERT", schema:"public", table:"comments" }, p => { if (buka && p.new.ticket_id === buka.no) muatChat(); })
+    .on("postgres_changes", { event:"INSERT", schema:"public", table:"comments" }, p => { if (buka && p.new.ticket_id === buka.no) muatChat(); if (p.new.panduan_id && saya && saya.staf) muatPakai(); })
+    .on("postgres_changes", { event:"*", schema:"public", table:"pengumuman" }, async () => { await muatSetelan(); gambar(); })
+    .on("postgres_changes", { event:"*", schema:"public", table:"sla" }, async () => { await muatSetelan(); gambar(); })
+    .on("postgres_changes", { event:"*", schema:"public", table:"libur" }, async () => { await muatSetelan(); gambar(); })
+    .on("postgres_changes", { event:"*", schema:"public", table:"pengaturan" }, async () => { await muatSetelan(); gambar(); })
     .subscribe();
   setInterval(async () => { if (saya && saya.staf) { if (saya.mgr) await muatOrang(); gambar(); } }, 60000);   // perbarui tanda online & umur tiket
 }
-function gambar() { if (!saya) return; saya.staf ? gambarStaf() : gambarPelapor(); }
+function gambar() { if (!saya) return; slaMemo = new Map(); saya.staf ? gambarStaf() : gambarPelapor(); }
+const IK_UMUM = '<svg class="i" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const kotakUmum = () => UMUM.filter(u => u.aktif).map(u => `<div class="umum ${u.jenis === "Penting" ? "penting" : ""}">${IK_UMUM}<div>${aman(u.isi)}<small>${aman(u.jenis)} · ${jamTgl(u.created_at)}</small></div></div>`).join("");
 
 /* ============================================================
    TAMPILAN PELAPOR
@@ -634,12 +857,14 @@ $("#lapForm").onsubmit = async e => {
 };
 ["#lapDist","#lapDesk"].forEach(s => $(s).addEventListener("input", () => $("#lapErr").textContent = ""));
 function gambarPelapor() {
+  $("#lapUmum").innerHTML = kotakUmum();
   const milik = tiket.filter(t => t.pelapor === saya.email);
   $("#myTickets").innerHTML = milik.length ? milik.map(t => `
     <button class="tk" data-no="${t.no}">
       <div class="row"><b>${noT(t)}</b>${pillSt(t.status)}<span class="muted" style="font-size:13px">${aman(t.kategori)} · ${umur(t)} · PIC ${aman(nama(t.pic))}</span></div>
       ${aman(t.deskripsi)}
       ${t.status === "Resolved" ? `<div class="ask">PIC menandai masalah ini selesai. Buka untuk konfirmasi.</div>` : ""}
+      ${t.status === "Cancelled" ? `<div class="muted" style="font-size:13px;margin-top:6px">Dibatalkan: ${aman(t.alasanBatal || "-")}</div>` : ""}
     </button>`).join("") : `<p class="muted">Belum ada laporan. Laporan yang kamu kirim akan muncul di sini.</p>`;
   $$(".tk").forEach(b => b.onclick = () => bukaTiket(+b.dataset.no));
   if (!$("#lapGuide").classList.contains("hide")) gambarPanduanPelapor();
@@ -661,11 +886,13 @@ const IK = {
   panduan:'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>',
   template:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
   laporan:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  kanban:'<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="13" rx="1.5"/>',
+  setelan:'<path d="M4 6h9M18 6h2M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15.5" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
   tim:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>'
 };
-const MENU = { dash:"Dashboard", tiket:"Tiket", panduan:"Panduan", template:"Template balasan", laporan:"Laporan", tim:"Tim PIC" };
+const MENU = { dash:"Dashboard", tiket:"Tiket", panduan:"Panduan", template:"Template balasan", laporan:"Laporan", tim:"Tim PIC", setelan:"Pengaturan" };
 function susunMenu() {
-  const daftar = saya.mgr ? ["dash","tiket","laporan","tim"] : ["dash","tiket","panduan","template","laporan","tim"];
+  const daftar = saya.mgr ? ["dash","tiket","laporan","tim","setelan"] : ["dash","tiket","panduan","template","laporan","tim","setelan"];
   $("#navList").innerHTML = daftar.map(k => `<button class="nav" data-go="${k}"><svg class="i" viewBox="0 0 24 24">${IK[k]}</svg>${MENU[k]}${k === "tiket" ? '<i id="navCount"></i>' : ""}</button>`).join("");
   $$("[data-go]").forEach(b => b.onclick = () => bukaHal(b.dataset.go));
 }
@@ -679,58 +906,161 @@ function bukaHal(h) {
 function gambarStaf() {
   const n = saya.pic ? tiket.filter(t => t.pic === saya.email && AKTIF.includes(t.status)).length : 0;
   if ($("#navCount")) { $("#navCount").textContent = n || ""; $("#navCount").classList.toggle("hide", !n); }
-  ({ dash:gambarDash, tiket:gambarTiket, panduan:gambarPanduan, template:gambarTemplate, laporan:gambarLaporan, tim:gambarTim })[hal]();
+  ({ dash:gambarDash, tiket:gambarTiket, panduan:gambarPanduan, template:gambarTemplate, laporan:gambarLaporan, tim:gambarTim, setelan:gambarSetelan })[hal]();
 }
 function hitungNaik(sel) {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   $$(sel + " b").forEach(el => { if (!el.dataset.n) return; const akhir = +el.dataset.n, mulai = performance.now(), desimal = el.dataset.d === "1";
-    const langkah = now => { const p = Math.min(1, (now - mulai) / 700), v = akhir * (1 - Math.pow(1 - p, 3)); el.textContent = desimal ? fmt1(v) : Math.round(v); if (p < 1) requestAnimationFrame(langkah); };
+    const langkah = now => { const p = Math.min(1, (now - mulai) / 700), v = akhir * (1 - Math.pow(1 - p, 3)); el.textContent = (desimal ? fmt1(v) : Math.round(v)) + (el.dataset.s || ""); if (p < 1) requestAnimationFrame(langkah); };
     requestAnimationFrame(langkah); });
 }
-const statCard = ([l, v, c, d]) => `<div class="card stat ${c || ""}"><b data-n="${typeof v === "number" ? v : ""}" data-d="${d ? 1 : 0}">${typeof v === "number" ? (d ? fmt1(v) : v) : v}</b><span>${l}</span></div>`;
+const statCard = ([l, v, c, d, sub, suf]) => `<div class="card stat ${c || ""}"><b data-n="${typeof v === "number" ? v : ""}" data-d="${d ? 1 : 0}" data-s="${suf || ""}">${typeof v === "number" ? (d ? fmt1(v) : v) + (suf || "") : v}</b><span>${l}</span>${sub ? `<small>${sub}</small>` : ""}</div>`;
 
 /* ---------- Dashboard ---------- */
+function statPIC(email, sejak) {
+  const l = tiket.filter(t => t.pic === email), s30 = l.filter(t => t.selesai && t.selesai >= sejak && t.status !== "Cancelled");
+  const resp = l.filter(t => t.respon && t.respon >= sejak).map(t => sla(t).responDur), tp = s30.map(t => sla(t).tepat);
+  return { aktif: l.filter(t => AKTIF.includes(t.status)).length, selesai: s30.length, lewat: l.filter(t => sla(t).lewat).length,
+    respon: rata(resp), patuh: tp.length ? tp.filter(Boolean).length / tp.length * 100 : null, rating: ratingPIC(email, l.filter(t => t.dibuat >= sejak)) };
+}
 function gambarDash() {
-  const n = s => tiket.filter(t => t.status === s).length, r = tiket.filter(t => t.rating), rr = r.length ? r.reduce((a, t) => a + t.rating, 0) / r.length : null;
-  $("#stats").innerHTML = [["Queue", n("Queue"), "main"], ["On Progress", n("On Progress")], ["Menunggu konfirmasi", n("Resolved")],
-    ["Closed bulan ini", tiket.filter(t => t.status === "Closed" && new Date(t.dibuat).getMonth() === new Date().getMonth() && new Date(t.dibuat).getFullYear() === new Date().getFullYear()).length],
-    ["Rating rata-rata ★", rr === null ? "–" : rr, "", 1]].map(statCard).join("");
+  const sejak = hariLalu(30), aktif = tiket.filter(t => AKTIF.includes(t.status)), lewat = aktif.filter(t => sla(t).lewat), hariIni = tglKey(new Date());
+  const beres = tiket.filter(t => t.selesai && t.selesai >= sejak && t.status !== "Cancelled"), tp = beres.map(t => sla(t).tepat);
+  const resp = tiket.filter(t => t.respon && t.respon >= sejak).map(t => sla(t).responDur), rr = tiket.filter(t => t.rating && t.dibuat >= sejak);
+  const pakai30 = PAKAI.filter(k => ms(k.created_at) >= sejak), tiketPanduan = new Set(pakai30.map(k => k.ticket_id));
+  const siap = PIC.filter(p => p.status === "Siap"), on = PIC.filter(online);
+  $("#dashUmum").innerHTML = kotakUmum();
+  $("#stats").innerHTML = [
+    ["Tiket aktif", aktif.length, "main", 0, `${aktif.filter(t => !t.pic).length} belum ada PIC`],
+    ["Selesai hari ini", tiket.filter(t => t.selesai && tglKey(new Date(t.selesai)) === hariIni && t.status !== "Cancelled").length, "", 0, `${tiket.filter(t => tglKey(new Date(t.dibuat)) === hariIni).length} laporan masuk hari ini`],
+    ["Lewat SLA", lewat.length, lewat.length ? "alert" : "", 0, "diteruskan ke manager"],
+    ["Menunggu konfirmasi", tiket.filter(t => t.status === "Resolved").length, "", 0, "tutup otomatis setelah 5 hari"],
+    ["PIC online", `${on.length}/${PIC.length}`, "", 0, `${siap.length} berstatus Siap`]].map(statCard).join("");
+  // Kejar hari ini
+  const skor = t => { const r = sla(t); return (r.lewat ? 8 : 0) + (t.prioritas === "Kritis" ? 4 : 0) + (r.menunggu !== null && r.responTelat ? 2 : 0) + (!t.pic ? 1 : 0); };
+  const perlu = aktif.filter(t => skor(t) > 0).sort((x, y) => skor(y) - skor(x) || x.dibuat - y.dibuat);
+  const alasan = t => { const r = sla(t), a = [];
+    if (r.lewat) a.push(`lewat SLA ${lama(-r.sisa)}`); else if (r.menunggu !== null && r.responTelat) a.push(`belum dibalas ${lama(r.menunggu)}`);
+    if (!t.pic) a.push("belum ada PIC"); if (t.prioritas === "Kritis" && !r.lewat) a.push(`sisa ${lama(r.sisa)}`); return a.join(" · "); };
+  $("#attList").innerHTML = perlu.length ? perlu.slice(0, 7).map(t => `<button class="att2" data-no="${t.no}"><b>${noT(t)}</b><span class="ds">${aman(t.deskripsi)}</span>${pillPr(t.prioritas)}<span class="why">${aman(alasan(t))} · ${aman(dist(t.distributor).kota)} · PIC ${aman(nama(t.pic))}</span></button>`).join("")
+    + (perlu.length > 7 ? `<button class="link" id="attMore">Lihat ${perlu.length - 7} lainnya</button>` : "")
+    : `<div class="empty" style="padding:28px">Aman. Tidak ada yang perlu dikejar.</div>`;
+  $$("#attList [data-no]").forEach(b => b.onclick = () => bukaTiket(+b.dataset.no));
+  if ($("#attMore")) $("#attMore").onclick = () => { tab = "lewat"; mode = "daftar"; bukaHal("tiket"); };
+  // Mutu layanan
+  const patuh = tp.length ? Math.round(tp.filter(Boolean).length / tp.length * 100) : null, rRating = rata(rr.map(t => t.rating)), rResp = rata(resp);
+  $("#mutu").innerHTML = `<div><b>${patuh === null ? "–" : patuh + "%"}</b><span>selesai sesuai SLA (${beres.length} tiket)</span></div>
+    <div><b>${rResp === null ? "–" : lama(rResp)}</b><span>rata-rata sampai dibalas PIC</span></div>
+    <div><b>${rRating === null ? "–" : "★ " + fmt1(rRating)}</b><span>rating dari ${rr.length} pelapor</span></div>`;
+  // PIC sekarang
   const mx = Math.max(1, ...PIC.map(x => aktifDari(x.email)));
-  $("#loadList").innerHTML = (PIC.map(p => `<div class="bar"><span><span class="dot ${online(p) ? "on" : ""}"></span> <b>${aman(p.nama)}</b></span><div class="track"><div style="width:${aktifDari(p.email) / mx * 100}%"></div></div><span class="muted">${aktifDari(p.email)}</span></div>`).join("") || `<p class="muted">Belum ada PIC.</p>`) + `<p class="note">Angka = tiket aktif (Queue + On Progress)</p>`;
-  const ak = tiket.filter(t => t.status !== "Closed"), kr = KATEGORI.map(k => [k, ak.filter(t => t.kategori === k).length]);
-  $("#katList").innerHTML = bars(kr, Math.max(...kr.map(x => x[1])));
-  const rp = PIC.map(p => [p.nama, ratingPIC(p.email)]).filter(x => x[1]).sort((a, b) => b[1].rata - a[1].rata);
-  $("#rateList").innerHTML = rp.length ? bars(rp.map(([n, r]) => [n, r.rata]), 5, fmt1) + `<p class="note">Dari bintang 1–5 yang diberikan pelapor</p>` : `<p class="muted">Belum ada rating.</p>`;
+  $("#loadList").innerHTML = (PIC.map(p => `<div class="bar"><span><span class="dot ${online(p) ? "on" : ""}"></span> <b>${aman(p.nama)}</b> <span class="muted" style="font-size:12px">${aman(p.status)}</span></span><div class="track"><div style="width:${aktifDari(p.email) / mx * 100}%"></div></div><span class="muted">${aktifDari(p.email)}</span></div>`).join("") || `<p class="muted">Belum ada PIC.</p>`)
+    + `<p class="note">Angka = tiket aktif. Tiket baru otomatis ke PIC yang Siap, online, dan bebannya paling sedikit.</p>`;
+  // Masalah berulang: kategori yang sama dilaporkan berkali-kali dalam 7 hari
+  const tujuh = tiket.filter(t => t.dibuat >= hariLalu(7) && t.status !== "Cancelled"), grup = {};
+  tujuh.forEach(t => (grup[t.kategori] = grup[t.kategori] || []).push(t));
+  const ulang = Object.entries(grup).filter(([, l]) => l.length >= 2).map(([k, l]) => { const kota = [...new Set(l.map(t => dist(t.distributor).kota))];
+    return { k, l, kota, besar: l.length >= 3 && kota.length >= 2 }; }).sort((a, b) => b.besar - a.besar || b.l.length - a.l.length).slice(0, 4);
+  $("#ulangList").innerHTML = ulang.length ? ulang.map(u => `<div class="ul ${u.besar ? "big" : ""}"><b>${aman(u.k)} · ${u.l.length} laporan</b>
+      <span class="muted">${u.kota.length} kota: ${aman(u.kota.slice(0, 4).join(", "))}${u.kota.length > 4 ? "…" : ""}${u.besar ? " · <b style='display:inline;color:var(--red)'>bisa jadi gangguan sistem, cek lalu buat pengumuman</b>" : ""}</span>
+      <div class="nos">${u.l.slice(0, 6).map(t => `<button data-no="${t.no}" title="${aman(t.deskripsi)}">${noT(t)}</button>`).join("")}</div></div>`).join("")
+    : `<p class="muted">Tidak ada masalah yang berulang minggu ini.</p>`;
+  $$("#ulangList [data-no]").forEach(b => b.onclick = () => bukaTiket(+b.dataset.no));
+  // Distributor paling sering lapor
+  const dr = DISTRIBUTOR.map(d => [`${d.kota} · ${d.nama}`, tiket.filter(t => t.distributor === d.kode && t.dibuat >= sejak).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  $("#distTop").innerHTML = dr.length ? bars(dr, dr[0][1]) + `<p class="note">Cocok untuk jadwal training ulang ke distributor.</p>` : `<p class="muted">Belum ada data.</p>`;
+  // Panduan paling membantu
+  const gr = PANDUAN.map(g => { const no = [...new Set(pakai30.filter(k => k.panduan_id === g.id).map(k => k.ticket_id))], tk = tiket.filter(t => no.includes(t.no));
+    return [g, no.length, tk.filter(t => t.status === "Closed").length]; }).filter(x => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  $("#gTop").innerHTML = gr.length ? gr.map(([g, n, c]) => `<button class="att2" data-g="${g.id}" style="grid-template-columns:minmax(0,1fr) auto"><span class="ds">📘 ${aman(g.judul)}</span><span class="muted" style="font-size:13px">${n}× dikirim</span><span class="why" style="grid-column:1/3">${c} dari ${n} tiket ditutup pelapor</span></button>`).join("")
+    + `<p class="note">${tiketPanduan.size} tiket dibantu panduan. Panduan yang sering dikirim = kandidat dibuat lebih jelas atau dijadikan training.</p>`
+    : `<p class="muted">Belum ada panduan yang dikirim lewat Percakapan.</p>`;
+  $$("#gTop [data-g]").forEach(b => b.onclick = () => bukaPanduan(+b.dataset.g));
+}
+
+/* ---------- Kanban ---------- */
+const KOLOM = [["Queue", "Queue"], ["On Progress", "On Progress"], ["Resolved", "Menunggu konfirmasi"], ["Closed", "Closed (7 hari)"], ["Cancelled", "Cancelled (7 hari)"]];
+function gambarKanban() {
+  const tabs = saya.pic ? [["semua", "Semua"], ["saya", "Tugas saya"], ["antre", "Belum ada PIC"]] : [["semua", "Semua"], ["antre", "Belum ada PIC"]];
+  const cari = $("#fCari").value.toLowerCase();
+  if (!tabs.some(x => x[0] === kTab)) kTab = "semua";
+  $("#kTabs").innerHTML = tabs.map(([k, l]) => `<button data-kt="${k}" class="${kTab === k ? "on" : ""}">${l}</button>`).join("");
+  $$("[data-kt]").forEach(b => b.onclick = () => { kTab = b.dataset.kt; gambar(); });
+  const pr = $("#fPri").value, tujuh = hariLalu(7), urut = { Kritis:0, Tinggi:1, Sedang:2, Rendah:3 };
+  const list = tiket.filter(t => !pr || t.prioritas === pr).filter(t => !cari || [noT(t), t.deskripsi, t.kategori, nama(t.pelapor), nama(t.pic), dist(t.distributor).nama, dist(t.distributor).kota].join(" ").toLowerCase().includes(cari)).filter(t => kTab === "saya" ? t.pic === saya.email : kTab === "antre" ? !t.pic : true)
+    .filter(t => !SELESAI.includes(t.status) || (t.tutup || t.selesai || t.dibuat) >= tujuh);
+  $("#kan").innerHTML = KOLOM.map(([st, judul]) => { const isi = list.filter(t => t.status === st).sort((a, b) => (urut[a.prioritas] - urut[b.prioritas]) || (a.dibuat - b.dibuat));
+    return `<div class="kcol" data-col="${st}"><h4>${judul}<span>${isi.length}</span></h4>${isi.map(kartuKanban).join("") || `<div class="kempty">Kosong</div>`}</div>`; }).join("");
+  $$(".kcard").forEach(c => {
+    c.onclick = e => { if (!e.target.closest("[data-stop]")) bukaTiket(+c.dataset.no); };
+    c.ondragstart = e => { seret = +c.dataset.no; c.classList.add("drag"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", c.dataset.no); } catch (x) {} };
+    c.ondragend = () => { c.classList.remove("drag"); $$(".kcol").forEach(k => k.classList.remove("over")); };
+  });
+  $$(".kcol").forEach(k => {
+    k.ondragover = e => { if (seret === null) return; e.preventDefault(); k.classList.add("over"); };
+    k.ondragleave = e => { if (!k.contains(e.relatedTarget)) k.classList.remove("over"); };
+    k.ondrop = e => { e.preventDefault(); k.classList.remove("over"); const no = seret; seret = null; if (no !== null) pindah(no, k.dataset.col); };
+  });
+  $$("[data-pindah]").forEach(sel => sel.onchange = () => { const v = sel.value; sel.value = ""; if (v) pindah(+sel.dataset.pindah, v); });
+}
+function kartuKanban(t) {
+  const bisa = saya.pic && !SELESAI.includes(t.status), ke = KOLOM.filter(([st]) => st !== t.status && st !== "Closed" && !(st === "Queue"));
+  return `<div class="kcard" data-no="${t.no}" draggable="${bisa}">
+    <div class="r1"><b style="font-size:13px">${noT(t)}</b>${pillPr(t.prioritas)}</div>
+    <div class="ds">${aman(t.deskripsi)}</div>
+    <div class="meta">${aman(nama(t.pelapor))} · ${aman(t.kategori)}${t.sumber !== "Web" ? ` · via ${aman(t.sumber)}` : ""}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${chipRespon(t)}${chipSla(t)}${t.rating ? `<span class="rate" style="font-size:13px">★ ${t.rating}</span>` : ""}</div>
+    <div class="r3"><span class="who2"><span class="av">${t.pic ? aman(inisial(nama(t.pic))) : "?"}</span>${aman(nama(t.pic))}</span>
+      ${bisa ? `<select data-stop data-pindah="${t.no}" aria-label="Pindah status"><option value="">Pindah ▾</option>${ke.map(([st, j]) => `<option value="${st}">${j.replace(" (7 hari)", "")}</option>`).join("")}</select>` : ""}</div>
+  </div>`;
+}
+function pindah(no, ke) {
+  const t = tiket.find(x => x.no === no); if (!t || t.status === ke || !saya.pic) return;
+  if (SELESAI.includes(t.status)) return kabar(`Tiket ${t.status} tidak bisa dipindah.`);
+  if (ke === "Closed") return kabar("Closed hanya lewat konfirmasi pelapor, atau otomatis 5 hari setelah ditandai selesai.");
+  if (ke === "Queue") return kabar("Tiket tidak bisa dikembalikan ke Queue. Kosongkan PIC-nya kalau mau dioper.");
+  if (ke === "Cancelled") { bukaTiket(no); setTimeout(formBatal, 60); return; }
+  ubahTiket(no, { status: ke }, ke === "Resolved" ? `${noT(t)} ditandai selesai, menunggu konfirmasi pelapor` : `${noT(t)} → ${ke}`);
 }
 
 /* ---------- Tiket ---------- */
 function cocok(t, k) {
-  if (k === "saya")   return t.pic === saya.email && t.status !== "Closed";
+  if (k === "saya")   return t.pic === saya.email && !SELESAI.includes(t.status);
   if (k === "antre")  return !t.pic && AKTIF.includes(t.status);
+  if (k === "lewat")  return sla(t).lewat;
   if (k === "konfir") return t.status === "Resolved";
   if (k === "tutup")  return t.status === "Closed";
-  return t.status !== "Closed";
+  if (k === "batal")  return t.status === "Cancelled";
+  return !SELESAI.includes(t.status);
 }
 $("#fCari").oninput = () => gambar(); $("#fPri").onchange = () => gambar();
+$$("[data-mode]").forEach(b => b.onclick = () => { mode = b.dataset.mode; gambar(); });
 function gambarTiket() {
-  const tabs = saya.mgr ? [["semua","Aktif"], ["konfir","Menunggu konfirmasi"], ["tutup","Closed"]] : [["saya","Tiket saya"], ["semua","Semua aktif"], ["antre","Belum ada PIC"], ["konfir","Menunggu konfirmasi"], ["tutup","Closed"]];
+  $$("[data-mode]").forEach(b => b.classList.toggle("on", b.dataset.mode === mode));
+  const papan = mode === "papan";
+  ["#tabs", "#tList"].forEach(x => $(x).classList.toggle("hide", papan));
+  ["#kTabs", "#kan"].forEach(x => $(x).classList.toggle("hide", !papan));
+  $("#kNote").classList.toggle("hide", !(papan && saya.pic));
+  if (papan) return gambarKanban();
+  const tabs = saya.mgr ? [["semua","Aktif"], ["lewat","Lewat SLA"], ["konfir","Menunggu konfirmasi"], ["tutup","Closed"], ["batal","Cancelled"]]
+    : [["saya","Tiket saya"], ["semua","Semua aktif"], ["antre","Belum ada PIC"], ["lewat","Lewat SLA"], ["konfir","Menunggu konfirmasi"], ["tutup","Closed"], ["batal","Cancelled"]];
   $("#tabs").innerHTML = tabs.map(([k, l]) => `<button data-t="${k}" class="${tab === k ? "on" : ""}">${l}<em>${tiket.filter(t => cocok(t, k)).length}</em></button>`).join("");
   $$("[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; gambar(); });
-  const cari = $("#fCari").value.toLowerCase(), pr = $("#fPri").value, urutPr = { Tinggi:0, Sedang:1, Rendah:2 };
+  const cari = $("#fCari").value.toLowerCase(), pr = $("#fPri").value, urutPr = { Kritis:0, Tinggi:1, Sedang:2, Rendah:3 };
   const list = tiket.filter(t => cocok(t, tab)).filter(t => !pr || t.prioritas === pr)
     .filter(t => !cari || [noT(t), t.deskripsi, t.kategori, nama(t.pelapor), nama(t.pic), dist(t.distributor).nama, dist(t.distributor).kota].join(" ").toLowerCase().includes(cari))
-    .sort((a, b) => tab === "tutup" ? b.dibuat - a.dibuat : (urutPr[a.prioritas] - urutPr[b.prioritas]) || (b.dibuat - a.dibuat)).slice(0, 100);
-  const boleh = saya.pic && tab !== "tutup";
+    .sort((a, b) => ["tutup","batal"].includes(tab) ? b.dibuat - a.dibuat : tab === "lewat" ? sla(a).sisa - sla(b).sisa : (urutPr[a.prioritas] - urutPr[b.prioritas]) || (b.dibuat - a.dibuat)).slice(0, 100);
+  const boleh = saya.pic && !["tutup","batal"].includes(tab);
   $("#tList").innerHTML = list.length ? list.map(t => { const ds = dist(t.distributor); return `
     <div class="card tcard ${sudahLihat.has(t.no) ? "" : "flash"}" data-no="${t.no}">
       <div>
-        <div class="t1"><span class="no">${noT(t)}</span>${pillSt(t.status)}${pillPr(t.prioritas)}<span class="tag">${aman(t.jabatan)}</span></div>
+        <div class="t1"><span class="no">${noT(t)}</span>${pillSt(t.status)}${pillPr(t.prioritas)}${chipRespon(t)}${chipSla(t)}<span class="tag">${aman(t.jabatan)}</span>${t.sumber !== "Web" ? `<span class="tag">via ${aman(t.sumber)}</span>` : ""}</div>
         <div class="ds">${aman(t.deskripsi)}</div>
         <div class="meta">${aman(nama(t.pelapor))} · ${aman(ds.nama)}, ${aman(ds.kota)} · ${aman(t.kategori)} · ${umur(t)}${t.rating ? ` · <span class="rate">★ ${t.rating}</span>` : ""}</div>
       </div>
       <div class="inl" data-stop>
         <select data-pic="${t.no}" aria-label="PIC" ${boleh ? "" : "disabled"}><option value="">Belum ada PIC</option>${PIC.map(p => `<option value="${aman(p.email)}" ${p.email === t.pic ? "selected" : ""}>${aman(p.nama)}</option>`).join("")}</select>
-        <select data-pr="${t.no}" aria-label="Prioritas" ${boleh ? "" : "disabled"}>${["Tinggi","Sedang","Rendah"].map(p => `<option ${p === t.prioritas ? "selected" : ""}>${p}</option>`).join("")}</select>
+        <select data-pr="${t.no}" aria-label="Prioritas" ${boleh ? "" : "disabled"}>${PRIORITAS.map(p => `<option ${p === t.prioritas ? "selected" : ""}>${p}</option>`).join("")}</select>
       </div>
     </div>`; }).join("") : `<div class="card empty">Tidak ada tiket di sini.</div>`;
   list.forEach(t => sudahLihat.add(t.no));
@@ -793,14 +1123,16 @@ const kunciBulan = d => { const x = new Date(d); return x.getFullYear() + "-" + 
 $("#repBulan").onchange = () => { gambar(); hitungNaik("#repStats"); };
 function dataBulan() {
   const k = $("#repBulan").value, list = tiket.filter(t => kunciBulan(t.dibuat) === k);
-  const beres = list.filter(t => t.selesai), r = list.filter(t => t.rating);
-  return { k, list, beres, rata: beres.length ? beres.reduce((a, t) => a + (t.selesai - t.dibuat), 0) / beres.length : 0, rating: r.length ? r.reduce((a, t) => a + t.rating, 0) / r.length : 0 };
+  const beres = list.filter(t => t.selesai && t.status !== "Cancelled"), r = list.filter(t => t.rating), tp = beres.map(t => sla(t).tepat);
+  return { k, list, beres, rata: beres.length ? beres.reduce((a, t) => a + (t.selesai - t.dibuat), 0) / beres.length : 0, rating: r.length ? r.reduce((a, t) => a + t.rating, 0) / r.length : 0,
+    patuh: tp.length ? Math.round(tp.filter(Boolean).length / tp.length * 100) : null, respon: rata(list.filter(t => t.respon).map(t => sla(t).responDur)), batal: list.filter(t => t.status === "Cancelled").length };
 }
 function gambarLaporan() {
   const kunci = [...new Set([kunciBulan(Date.now()), ...tiket.map(t => kunciBulan(t.dibuat))])].sort().reverse(), pilih = $("#repBulan").value || kunci[0];
   $("#repBulan").innerHTML = kunci.map(k => `<option value="${k}" ${k === pilih ? "selected" : ""}>${BULAN(k + "-01T00:00")}</option>`).join("");
   const B = dataBulan();
-  $("#repStats").innerHTML = [["Tiket masuk", B.list.length, "main"], ["Selesai", B.beres.length], ["Rata-rata selesai (jam)", Math.round(B.rata / JAM)], ["Rating rata-rata ★", B.rating, "", 1], ["Distributor melapor", new Set(B.list.map(t => t.distributor).filter(Boolean)).size]].map(statCard).join("");
+  $("#repStats").innerHTML = [["Tiket masuk", B.list.length, "main", 0, `${B.batal} dibatalkan`], ["Selesai", B.beres.length], ["Kepatuhan SLA", B.patuh === null ? "–" : B.patuh, "", 0, "", B.patuh === null ? "" : "%"],
+    ["Respon pertama", B.respon === null ? "–" : lama(B.respon), "", 0, "rata-rata, jam kerja"], ["Rating rata-rata ★", B.rating, "", 1], ["Distributor melapor", new Set(B.list.map(t => t.distributor).filter(Boolean)).size]].map(statCard).join("");
   const kr = KATEGORI.map(k => [k, B.list.filter(t => t.kategori === k).length]);
   $("#repKat").innerHTML = bars(kr, Math.max(...kr.map(x => x[1])));
   const dr = DISTRIBUTOR.map(d => [`${d.kota} · ${d.nama}`, B.list.filter(t => t.distributor === d.kode).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 10);
@@ -809,18 +1141,19 @@ function gambarLaporan() {
   const per = Array.from({ length: jml }, (_, i) => B.list.filter(t => new Date(t.dibuat).getDate() === i + 1).length), mx = Math.max(1, ...per);
   $("#repTrend").innerHTML = per.map((v, i) => `<div style="height:${v / mx * 100}%" data-l="${i + 1}: ${v} tiket"></div>`).join("");
   $("#repTrendNote").textContent = `Tanggal 1–${jml}. Arahkan kursor ke batang untuk melihat jumlah.`;
-  $("#repPic").innerHTML = `<tr><th>PIC</th><th>Tiket ditangani</th><th>Selesai</th><th>Rata-rata selesai</th><th>Rating</th></tr>` + PIC.map(p => {
-    const l = B.list.filter(t => t.pic === p.email), s = l.filter(t => t.selesai), r = ratingPIC(p.email, B.list);
-    return `<tr><td><b>${aman(p.nama)}</b></td><td>${l.length}</td><td>${s.length}</td><td>${s.length ? lama(s.reduce((a, t) => a + (t.selesai - t.dibuat), 0) / s.length) : "–"}</td><td>${r ? `<span class="rate">★ ${fmt1(r.rata)}</span> <span class="muted">(${r.n})</span>` : "–"}</td></tr>`; }).join("");
+  $("#repPic").innerHTML = `<tr><th>PIC</th><th>Tiket ditangani</th><th>Selesai</th><th>Rata-rata selesai</th><th>Respon pertama</th><th>Sesuai SLA</th><th>Rating</th></tr>` + PIC.map(p => {
+    const l = B.list.filter(t => t.pic === p.email), s = l.filter(t => t.selesai && t.status !== "Cancelled"), r = ratingPIC(p.email, B.list), tp = s.map(t => sla(t).tepat), rs = rata(l.filter(t => t.respon).map(t => sla(t).responDur));
+    return `<tr><td><b>${aman(p.nama)}</b></td><td>${l.length}</td><td>${s.length}</td><td>${s.length ? lama(s.reduce((a, t) => a + (t.selesai - t.dibuat), 0) / s.length) : "–"}</td><td>${rs === null ? "–" : lama(rs)}</td><td>${tp.length ? Math.round(tp.filter(Boolean).length / tp.length * 100) + "%" : "–"}</td><td>${r ? `<span class="rate">★ ${fmt1(r.rata)}</span> <span class="muted">(${r.n})</span>` : "–"}</td></tr>`; }).join("");
 }
 $("#repPdf").onclick = () => { try { window.print(); } catch (e) { kabar("Gunakan Ctrl+P lalu pilih Save as PDF"); } };
 $("#repXlsx").onclick = () => {
   const B = dataBulan(), judul = "Laporan WebDesk Helper " + BULAN(B.k + "-01T00:00");
-  const ringkas = [[judul], [], ["Tiket masuk", B.list.length], ["Selesai", B.beres.length], ["Rata-rata selesai (jam)", Math.round(B.rata / JAM)], ["Rating rata-rata", +B.rating.toFixed(2)]];
+  const ringkas = [[judul], [], ["Tiket masuk", B.list.length], ["Selesai", B.beres.length], ["Dibatalkan", B.batal], ["Kepatuhan SLA (%)", B.patuh ?? ""], ["Respon pertama rata-rata (jam kerja)", B.respon === null ? "" : +(B.respon / JAM).toFixed(1)], ["Rata-rata selesai (jam)", Math.round(B.rata / JAM)], ["Rating rata-rata", +B.rating.toFixed(2)]];
   const perPic = [["PIC","Tiket ditangani","Selesai","Rating rata-rata","Jumlah rating"], ...PIC.map(p => { const l = B.list.filter(t => t.pic === p.email), r = ratingPIC(p.email, B.list); return [p.nama, l.length, l.filter(t => t.selesai).length, r ? +r.rata.toFixed(2) : "", r ? r.n : 0]; })];
   const perDist = [["Kode","Distributor","Kota","Jumlah tiket"], ...DISTRIBUTOR.map(d => [d.kode, d.nama, d.kota, B.list.filter(t => t.distributor === d.kode).length]).filter(x => x[3]).sort((a, b) => b[3] - a[3])];
-  const semua = [["No","Tanggal lapor","Pelapor","Email pelapor","Jabatan","Distributor","Kota","Kategori","Masalah","Prioritas","Status","PIC","Tanggal selesai","Durasi (jam)","Rating","Ulasan"],
-    ...B.list.map(t => { const d = dist(t.distributor); return [noT(t), jamTgl(t.dibuat), nama(t.pelapor), t.pelapor, t.jabatan, d.nama, d.kota, t.kategori, t.deskripsi, t.prioritas, t.status, nama(t.pic), t.selesai ? jamTgl(t.selesai) : "", t.selesai ? Math.round((t.selesai - t.dibuat) / JAM) : "", t.rating || "", t.ulasan || ""]; })];
+  const semua = [["No","Tanggal lapor","Sumber","Pelapor","Email pelapor","Jabatan","Distributor","Kota","Kategori","Masalah","Prioritas","Status","PIC","Respon pertama (jam kerja)","Tanggal selesai","Durasi (jam)","Sesuai SLA","Rating","Ulasan","Alasan batal"],
+    ...B.list.map(t => { const d = dist(t.distributor), r = sla(t); return [noT(t), jamTgl(t.dibuat), t.sumber, nama(t.pelapor), t.pelapor, t.jabatan, d.nama, d.kota, t.kategori, t.deskripsi, t.prioritas, t.status, nama(t.pic),
+      r.responDur === null ? "" : +(r.responDur / JAM).toFixed(1), t.selesai ? jamTgl(t.selesai) : "", t.selesai ? Math.round((t.selesai - t.dibuat) / JAM) : "", r.tepat === null ? (r.lewat ? "Lewat (masih aktif)" : "") : r.tepat ? "Ya" : "Tidak", t.rating || "", t.ulasan || "", t.alasanBatal]; })];
   const nmFile = "webdesk-helper-laporan-" + B.k;
   if (window.XLSX) {
     const wb = XLSX.utils.book_new();
@@ -831,6 +1164,72 @@ $("#repXlsx").onclick = () => {
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type:"text/csv" })); a.download = nmFile + ".csv"; a.click();
   }
   kabar("Laporan diunduh");
+};
+
+/* ---------- Pengaturan: SLA, jam kerja, libur, pengumuman ---------- */
+const jamOpsi = v => Array.from({ length:24 }, (_, i) => `<option value="${i}" ${i === v ? "selected" : ""}>${String(i).padStart(2, "0")}.00</option>`).join("");
+const hariTeks = j => j % jamPerHari() === 0 ? `${j / jamPerHari()} hari kerja` : `≈ ${fmt1(j / jamPerHari())} hari kerja`;
+function gambarSetelan() {
+  const ubah = saya.pic;
+  $("#slaNote").innerHTML = `Jam kerja: <b>${HARI.filter((_, i) => SET.hari_kerja.includes(i + 1)).join(", ")}</b>, ${String(SET.jam_mulai).padStart(2, "0")}.00–${String(SET.jam_selesai).padStart(2, "0")}.00 · 1 hari kerja = ${jamPerHari()} jam.`;
+  $("#slaTbl").innerHTML = `<tr><th>Prioritas</th><th>Respon pertama</th><th>Penyelesaian</th><th>Hitung jam kerja saja</th></tr>` + PRIORITAS.map(p => { const a = SLA[p] || { respon_jam:"", selesai_jam:"", jam_kerja:true };
+    const ket = j => a.jam_kerja ? hariTeks(+j) : "24 jam / 7 hari";
+    return `<tr data-sla="${p}"><td>${pillPr(p)}</td>
+      <td><input type="number" min="0.5" step="0.5" value="${a.respon_jam}" data-k="respon_jam" ${ubah ? "" : "disabled"}> <span class="muted" style="font-size:12.5px">${ket(a.respon_jam)}</span></td>
+      <td><input type="number" min="1" step="1" value="${a.selesai_jam}" data-k="selesai_jam" ${ubah ? "" : "disabled"}> <span class="muted" style="font-size:12.5px">${ket(a.selesai_jam)}</span></td>
+      <td><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-k="jam_kerja" ${a.jam_kerja ? "checked" : ""} ${ubah ? "" : "disabled"}> ${a.jam_kerja ? "Ya" : "Tidak, 24/7"}</label></td></tr>`; }).join("");
+  $("#jMulai").innerHTML = jamOpsi(SET.jam_mulai); $("#jSelesai").innerHTML = jamOpsi(SET.jam_selesai);
+  $("#jHari").innerHTML = HARI.map((h, i) => `<label><input type="checkbox" value="${i + 1}" ${SET.hari_kerja.includes(i + 1) ? "checked" : ""} ${ubah ? "" : "disabled"}>${h}</label>`).join("");
+  ["#jMulai", "#jSelesai"].forEach(x => $(x).disabled = !ubah);
+  const depan = LIBUR.filter(l => l.tanggal >= tglKey(new Date(hariLalu(1))));
+  $("#liburList").innerHTML = depan.map(l => `<div class="lrow"><span><b>${new Date(l.tanggal + "T00:00").toLocaleDateString("id-ID", { weekday:"short", day:"numeric", month:"short", year:"numeric" })}</b> · ${aman(l.nama)}</span>${ubah ? `<button class="link" data-rml="${l.tanggal}">Hapus</button>` : ""}</div>`).join("") || `<p class="muted">Belum ada hari libur ke depan.</p>`;
+  $("#umumList").innerHTML = UMUM.slice(0, 8).map(u => `<div class="lrow"><span style="min-width:0">${u.aktif ? `<span class="pill ${u.jenis === "Penting" ? "st-Queue" : "st-On-Progress"}">${aman(u.jenis)} · tampil</span>` : `<span class="pill st-Closed">Selesai</span>`} ${aman(u.isi)} <span class="muted" style="font-size:12.5px">· ${jamTgl(u.created_at)}</span></span>
+    ${ubah && u.aktif ? `<button class="link" data-umoff="${u.id}">Sembunyikan</button>` : ""}</div>`).join("") || `<p class="muted">Belum ada pengumuman.</p>`;
+  $$("[data-rml]").forEach(b => b.onclick = async () => { const { error } = await db.from("libur").delete().eq("tanggal", b.dataset.rml); if (error) return gagal("menghapus", error); kabar("Hari libur dihapus"); await muatSetelan(); gambar(); });
+  $$("[data-umoff]").forEach(b => b.onclick = async () => { const { error } = await db.from("pengumuman").update({ aktif:false }).eq("id", +b.dataset.umoff); if (error) return gagal("menyimpan", error); kabar("Pengumuman disembunyikan"); await muatSetelan(); gambar(); });
+}
+$("#slaSave").onclick = async () => {
+  for (const tr of $$("[data-sla]")) {
+    const isi = { respon_jam: +tr.querySelector("[data-k=respon_jam]").value, selesai_jam: +tr.querySelector("[data-k=selesai_jam]").value, jam_kerja: tr.querySelector("[data-k=jam_kerja]").checked };
+    if (!(isi.respon_jam > 0 && isi.selesai_jam >= isi.respon_jam)) return kabar(`SLA ${tr.dataset.sla}: penyelesaian harus lebih besar dari respon pertama`);
+    const { error } = await db.from("sla").update(isi).eq("prioritas", tr.dataset.sla); if (error) return gagal("menyimpan SLA", error);
+  }
+  kabar("SLA disimpan"); await muatSetelan(); gambar();
+};
+$("#jSave").onclick = async () => {
+  const isi = { jam_mulai: +$("#jMulai").value, jam_selesai: +$("#jSelesai").value, hari_kerja: [...$$("#jHari input:checked")].map(x => +x.value) };
+  if (isi.jam_selesai <= isi.jam_mulai) return kabar("Jam selesai harus setelah jam mulai"); if (!isi.hari_kerja.length) return kabar("Pilih minimal satu hari kerja");
+  const { error } = await db.from("pengaturan").update(isi).eq("id", 1); if (error) return gagal("menyimpan jam kerja", error);
+  kabar("Jam kerja disimpan"); await muatSetelan(); gambar();
+};
+$("#liburForm").onsubmit = async e => { e.preventDefault();
+  const { error } = await db.from("libur").insert({ tanggal: $("#lTgl").value, nama: $("#lNama").value.trim() }); if (error) return gagal("menambah hari libur", error);
+  e.target.reset(); kabar("Hari libur ditambahkan"); await muatSetelan(); gambar(); };
+$("#umumForm").onsubmit = async e => { e.preventDefault();
+  const { error } = await db.from("pengumuman").insert({ isi: $("#uIsi").value.trim(), jenis: $("#uJenis").value, aktif:true }); if (error) return gagal("menyimpan pengumuman", error);
+  e.target.reset(); kabar("Pengumuman tampil di halaman pelapor"); await muatSetelan(); gambar(); };
+
+/* ---------- PIC mencatat tiket dari WA / telepon ---------- */
+$("#nJab").innerHTML = JABATAN.map(j => `<option>${j}</option>`).join("");
+const isiKatBaru = () => { $("#nKat").innerHTML = KAT_JABATAN[$("#nJab").value].map(k => `<option>${k}</option>`).join(""); };
+$("#nJab").onchange = isiKatBaru; isiKatBaru();
+document.addEventListener("click", e => { if (!e.target.closest("[data-newt]")) return;
+  $("#nForm").reset(); isiKatBaru(); $("#nErr").textContent = "";
+  $("#nPic").innerHTML = `<option value="${aman(saya.email)}">Saya (${aman(saya.nama)})</option><option value="">Otomatis (PIC yang sedang siap)</option>` + PIC.filter(p => p.email !== saya.email).map(p => `<option value="${aman(p.email)}">${aman(p.nama)}</option>`).join("");
+  $("#nModal").classList.add("open"); setTimeout(() => $("#nNama").focus(), 50); });
+$("#nBatal").onclick = () => $("#nModal").classList.remove("open");
+$("#nModal").onclick = e => { if (e.target.id === "nModal") $("#nModal").classList.remove("open"); };
+$("#nForm").onsubmit = async e => {
+  e.preventDefault();
+  const d = DISTRIBUTOR.find(x => distLabel(x) === $("#nDist").value.trim()), email = $("#nEmail").value.trim().toLowerCase(), desk = $("#nDesk").value.trim();
+  const salah = !$("#nNama").value.trim() ? "Isi nama pelapor." : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? "Isi Gmail pelapor yang benar." : !d ? "Pilih distributor dari daftar." : desk.length < 10 ? "Jelaskan masalahnya minimal 10 karakter." : "";
+  if (salah) { $("#nErr").textContent = salah; return; }
+  const tombol = e.target.querySelector("[type=submit]"); tombol.disabled = true;
+  const { data, error } = await db.from("tickets").insert({ pelapor_email: email, pelapor_nama: $("#nNama").value.trim(), distributor_kode: d.kode, jabatan: $("#nJab").value, kategori: $("#nKat").value,
+    deskripsi: desk, sumber: $("#nSumber").value, prioritas: $("#nPri").value || null, pic_email: $("#nPic").value || null }).select().single();
+  tombol.disabled = false;
+  if (error) { $("#nErr").textContent = "Gagal menyimpan: " + error.message; return; }
+  $("#nModal").classList.remove("open"); kabar(`Tiket ${noT({ no:data.id })} dicatat`); await segarkan(); bukaTiket(data.id);
 };
 
 /* ---------- Tim PIC & Manager ---------- */
@@ -870,12 +1269,15 @@ $("#addMgr").onsubmit = e => { e.preventDefault(); tambahOrang("manager", { emai
 $("#eKat").innerHTML = KATEGORI.map(k => `<option>${k}</option>`).join("");
 async function bukaTiket(no, segar) {
   const t = tiket.find(x => x.no === no); if (!t) return; const ganti = !buka || buka.no !== no; buka = t;
-  const pic = saya.pic, staf = saya.staf, tutup = t.status === "Closed", d = dist(t.distributor);
+  const pic = saya.pic, staf = saya.staf, tutup = SELESAI.includes(t.status), d = dist(t.distributor);
   if (ganti) { kendala = false; berkas = []; gambarBerkas(); $("#chatTxt").value = ""; $("#chatTxt").placeholder = "Tulis pesan…"; }
   $("#mTitle").textContent = noT(t);
   $("#mSt").innerHTML = pillSt(t.status);
-  $("#mPr").className = "pill pr-" + t.prioritas; $("#mPr").textContent = (t.prioritas === "Tinggi" ? "● " : "") + t.prioritas; $("#mPr").classList.toggle("hide", !staf);
-  $("#mInfo").textContent = `${t.kategori} · ${jamTgl(t.dibuat)} · PIC ${nama(t.pic)}`;
+  $("#mPr").className = "pill pr-" + t.prioritas; $("#mPr").textContent = (t.prioritas === "Kritis" ? "▲ " : t.prioritas === "Tinggi" ? "● " : "") + t.prioritas; $("#mPr").classList.toggle("hide", !staf);
+  $("#mInfo").textContent = `${t.kategori} · ${jamTgl(t.dibuat)} · PIC ${nama(t.pic)}` + (t.sumber !== "Web" ? ` · via ${t.sumber}` : "") + (t.dicatat ? ` · dicatat oleh ${nama(t.dicatat)}` : "");
+  const r = sla(t);
+  $("#mSla").innerHTML = staf && !r.batal ? `${chipRespon(t)}${chipSla(t)}<span class="sla">Target respon ${jamTgl(r.batasR)}${t.respon ? ` · direspons ${lama(r.responDur)}` : ""}</span><span class="sla">Target selesai ${jamTgl(r.batasS)}</span>`
+    : t.status === "Cancelled" ? `<span class="sla">Dibatalkan: ${aman(t.alasanBatal || "-")}</span>` : "";
   $("#mDesk").textContent = t.deskripsi;
   // Info & riwayat pelapor (PIC & manager)
   $("#mPelapor").classList.toggle("hide", !staf);
@@ -890,6 +1292,7 @@ async function bukaTiket(no, segar) {
     ["#eKat","#ePri","#ePic"].forEach(s => $(s).disabled = tutup || !pic); }
   $("#mDone").classList.toggle("hide", !(pic && t.status === "On Progress"));
   $("#mDel").classList.toggle("hide", !pic); $("#mDel").textContent = "Hapus tiket";
+  $("#mCancel").classList.toggle("hide", !(pic && !tutup));
   $("#chatBox").classList.toggle("hide", tutup || saya.mgr);
   $("#chatTools").classList.toggle("hide", !pic);
   if (pic) {
@@ -908,6 +1311,18 @@ async function bukaTiket(no, segar) {
   $("#modal").classList.add("open");
   if (ganti || segar) muatChat();
 }
+function formBatal() {
+  if (!buka || !saya.pic) return;
+  $("#mKonf").innerHTML = `<div class="konf"><p>Batalkan ${noT(buka)}?</p>
+    <select id="bAlasan" style="background:var(--card)">${ALASAN_BATAL.map(a => `<option>${a}</option>`).join("")}</select>
+    <input id="bCatatan" placeholder="Catatan (opsional), misal: dobel dengan TKT-012" style="margin-top:8px;background:var(--card)">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" id="bYa">Batalkan tiket</button><button class="ghost" id="bTidak" style="background:var(--card)">Tidak jadi</button></div>
+    <p style="font-weight:400;font-size:13px;margin:10px 0 0">Tiket yang dibatalkan tidak dihitung dalam SLA dan tidak bisa dibuka lagi.</p></div>`;
+  $("#mKonf").scrollIntoView({ block:"nearest", behavior:"smooth" });
+  $("#bTidak").onclick = () => bukaTiket(buka.no, true);
+  $("#bYa").onclick = () => { const c = $("#bCatatan").value.trim(); ubahTiket(buka.no, { status:"Cancelled", alasan_batal: $("#bAlasan").value + (c ? " — " + c : "") }, "Tiket dibatalkan"); };
+}
+$("#mCancel").onclick = formBatal;
 function formRating(t) {
   let nilai = 0;
   $("#mKonf").innerHTML = `<div class="konf"><p>Bagaimana pelayanan ${aman(nama(t.pic))}?</p>
