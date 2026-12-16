@@ -53,10 +53,11 @@ index.html     ← website (tersambung ke Supabase)
 privacy.html   ← kebijakan privasi (diwajibkan Google)
 database.sql   ← database versi 1 (dijalankan pertama kali)
 update-v2.sql  ← update database ke versi 2 (dijalankan setelah versi 1)
+update-v3.sql  ← lampiran file/foto/video di Percakapan (dijalankan setelah versi 2)
 README.md      ← file ini
 ```
 
-Untuk membuat database dari nol: jalankan `database.sql`, lalu `update-v2.sql`.
+Untuk membuat database dari nol: jalankan `database.sql`, lalu `update-v2.sql`, lalu `update-v3.sql`.
 
 ## Pengaturan yang dipakai
 
