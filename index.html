@@ -365,6 +365,18 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px}
 .chatTools select{width:auto;border-radius:999px;padding:7px 14px;font-size:13.5px}
 .chatIn{display:flex;gap:8px;margin-top:8px;align-items:flex-end}
 .chatIn textarea{min-height:46px;border-radius:18px}
+.chatIn .icon{min-height:46px;width:46px;display:grid;place-items:center;flex:none}
+#fileChips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{display:flex;align-items:center;gap:8px;background:var(--p-soft);color:var(--p-ink);border-radius:999px;padding:5px 6px 5px 14px;font-size:13.5px;font-weight:600;max-width:100%}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:260px}
+.chip button{min-height:0;padding:2px 9px;background:var(--card);font-size:13px}
+.att{display:grid;gap:8px;margin-top:8px;white-space:normal}
+.att img,.att video{display:block;max-width:100%;max-height:320px;border-radius:12px;background:#000}
+.att img{cursor:zoom-in;background:none;border:2px solid var(--line)}
+.msg.mine .att img,.msg.mine .att video{border:2px solid #ffffff55}
+.att .fcard{display:flex;gap:10px;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px;font-weight:600;text-decoration:none}
+.att .fcard small{color:var(--muted);font-weight:500;display:inline}
+.att .wait{font-size:13px;opacity:.8}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .acts .danger{margin-right:auto}
 #aBody{white-space:pre-wrap;line-height:1.7;margin-top:14px}
@@ -391,7 +403,12 @@ table.t th{color:var(--muted);font-weight:600;font-size:13px}
           <select id="tplPick" aria-label="Pakai template balasan"></select>
           <select id="gdPick" aria-label="Lampirkan panduan"></select>
         </div>
-        <div class="chatIn"><textarea id="chatTxt" placeholder="Tulis pesan…" aria-label="Pesan"></textarea><button class="btn" id="chatSend">Kirim</button></div>
+        <div id="fileChips"></div>
+        <div class="chatIn">
+          <button class="icon" id="attachBtn" type="button" aria-label="Lampirkan foto, video, atau file" title="Lampirkan foto, video, atau file"><svg class="i" viewBox="0 0 24 24"><path d="M21 11.5l-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l9.2-9.2a3.7 3.7 0 0 1 5.2 5.2l-9.2 9.2a1.8 1.8 0 0 1-2.6-2.6l8.5-8.5"/></svg></button>
+          <input type="file" id="fileIn" multiple class="hide" accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.csv,.txt,.zip">
+          <textarea id="chatTxt" placeholder="Tulis pesan…" aria-label="Pesan"></textarea><button class="btn" id="chatSend">Kirim</button></div>
+        <div class="err" id="fileErr"></div>
       </div>
     </div>
     <div class="acts">
@@ -437,6 +454,7 @@ const JAM = 3600000;
 
 /* 2. DATA DARI GUDANG (diisi saat masuk) */
 let PIC = [], MANAGER = [], DISTRIBUTOR = [], PANDUAN = [], TEMPLATE = [], tiket = [];
+let berkas = [], tautan = {};   // file yang akan dikirim; link sementara lampiran
 let db = null, saya = null, hal = "dash", tab = "saya", buka = null, chat = [], kendala = false, editPanduan = null, gBuka = null, pingT = null, sudahLihat = null;
 
 /* ============================================================
@@ -552,8 +570,8 @@ async function muatChat() {
   if (!buka) return;
   const { data, error } = await db.from("comments").select("*").eq("ticket_id", buka.no).order("created_at");
   if (error) return gagal("memuat percakapan", error);
-  chat = data.map(r => ({ dari: r.is_system ? "sistem" : r.author_email, isi: r.isi, waktu: ms(r.created_at), panduan: r.panduan_id }));
-  gambarChat();
+  chat = data.map(r => ({ dari: r.is_system ? "sistem" : r.author_email, isi: r.isi, waktu: ms(r.created_at), panduan: r.panduan_id, lampiran: r.lampiran || [] }));
+  gambarChat(); muatTautan();
 }
 async function segarkan() { await muatTiket(); gambar(); if (buka) { const t = tiket.find(x => x.no === buka.no); if (t) bukaTiket(t.no, true); else tutupModal(); } }
 /* Layar ikut berubah kalau ada perubahan dari orang lain */
@@ -847,7 +865,7 @@ $("#eKat").innerHTML = KATEGORI.map(k => `<option>${k}</option>`).join("");
 async function bukaTiket(no, segar) {
   const t = tiket.find(x => x.no === no); if (!t) return; const ganti = !buka || buka.no !== no; buka = t;
   const pic = saya.pic, staf = saya.staf, tutup = t.status === "Closed", d = dist(t.distributor);
-  if (ganti) { kendala = false; $("#chatTxt").value = ""; $("#chatTxt").placeholder = "Tulis pesan…"; }
+  if (ganti) { kendala = false; berkas = []; gambarBerkas(); $("#chatTxt").value = ""; $("#chatTxt").placeholder = "Tulis pesan…"; }
   $("#mTitle").textContent = noT(t);
   $("#mSt").innerHTML = pillSt(t.status);
   $("#mPr").className = "pill pr-" + t.prioritas; $("#mPr").textContent = (t.prioritas === "Tinggi" ? "● " : "") + t.prioritas; $("#mPr").classList.toggle("hide", !staf);
@@ -901,7 +919,7 @@ function formRating(t) {
 }
 function gambarChat() {
   $("#chatList").innerHTML = chat.map(k => k.dari === "sistem" ? `<div class="msg sys">${aman(k.isi)} · ${jamTgl(k.waktu)}</div>`
-    : `<div class="msg ${k.dari === saya.email ? "mine" : "other"}"><small>${aman(nama(k.dari))} · ${jamTgl(k.waktu)}</small>${aman(k.isi)}${k.panduan ? `<button class="gref" data-gref="${k.panduan}">📘 ${aman((PANDUAN.find(g => g.id === k.panduan) || { judul:"Panduan" }).judul)}</button>` : ""}</div>`).join("")
+    : `<div class="msg ${k.dari === saya.email ? "mine" : "other"}"><small>${aman(nama(k.dari))} · ${jamTgl(k.waktu)}</small>${aman(k.isi)}${k.panduan ? `<button class="gref" data-gref="${k.panduan}">📘 ${aman((PANDUAN.find(g => g.id === k.panduan) || { judul:"Panduan" }).judul)}</button>` : ""}${(k.lampiran || []).length ? `<div class="att">${k.lampiran.map(tampilLampiran).join("")}</div>` : ""}</div>`).join("")
     || `<p class="muted" style="font-size:14px">Belum ada percakapan.</p>`;
   $$("[data-gref]").forEach(b => b.onclick = () => bukaPanduan(+b.dataset.gref));
   $("#chatList").lastElementChild?.scrollIntoView({ block:"nearest" });
@@ -910,17 +928,69 @@ $("#tplPick").onchange = () => { const x = TEMPLATE.find(t => t.id === +$("#tplP
   $("#chatTxt").value = x.isi.replaceAll("{nama}", nama(buka.pelapor)).replaceAll("{pic}", saya.nama); $("#tplPick").value = ""; $("#chatTxt").focus(); };
 $("#gdPick").onchange = () => { const g = PANDUAN.find(x => x.id === +$("#gdPick").value); if (!g) return; kirim("Silakan ikuti panduan berikut:", g.id); $("#gdPick").value = ""; };
 async function kirim(isi, panduanId) {
-  const t = buka, tombol = $("#chatSend"); tombol.disabled = true;
-  // Pelapor bilang masih ada kendala → kembali ke On Progress (lewat fungsi di database)
-  const { error } = (!saya.staf && t.status === "Resolved" && kendala)
-    ? await db.rpc("konfirmasi", { p_ticket: t.no, p_beres: false, p_alasan: isi })
-    : await db.from("comments").insert({ ticket_id: t.no, author_email: saya.email, isi, panduan_id: panduanId || null });
+  const t = buka, tombol = $("#chatSend"), file = panduanId ? [] : berkas.slice();
+  tombol.disabled = true; $("#fileErr").textContent = "";
+  // 1. Unggah lampiran dulu ke lemari file, ke folder nomor tiket
+  const lampiran = [];
+  for (const [i, f] of file.entries()) {
+    tombol.textContent = `Mengunggah ${i + 1}/${file.length}…`;
+    const path = `${t.no}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}-${namaAman(f.name)}`;
+    const { error } = await db.storage.from("lampiran").upload(path, f, { contentType: f.type || "application/octet-stream" });
+    if (error) { tombol.disabled = false; tombol.textContent = "Kirim"; $("#fileErr").textContent = `Gagal mengunggah ${f.name}: ${error.message}`; return; }
+    lampiran.push({ path, nama: f.name, tipe: f.type || "", ukuran: f.size });
+  }
+  tombol.textContent = "Kirim";
+  // 2. Kirim pesannya. Pelapor bilang masih ada kendala → kembali ke On Progress (lewat fungsi di database)
+  let error;
+  if (!saya.staf && t.status === "Resolved" && kendala) {
+    ({ error } = await db.rpc("konfirmasi", { p_ticket: t.no, p_beres: false, p_alasan: isi || "Masih ada kendala (lihat lampiran)." }));
+    if (!error && lampiran.length) ({ error } = await db.from("comments").insert({ ticket_id: t.no, author_email: saya.email, isi: "", lampiran }));
+  } else ({ error } = await db.from("comments").insert({ ticket_id: t.no, author_email: saya.email, isi, panduan_id: panduanId || null, lampiran }));
   tombol.disabled = false;
   if (error) return gagal("mengirim pesan", error);
+  if (!panduanId) { berkas = []; gambarBerkas(); }
   kendala = false; $("#chatTxt").value = ""; $("#chatTxt").placeholder = "Tulis pesan…";
   await muatChat(); segarkan();
 }
-$("#chatSend").onclick = () => { const isi = $("#chatTxt").value.trim(); if (!isi) return $("#chatTxt").focus(); kirim(isi); };
+$("#chatSend").onclick = () => { const isi = $("#chatTxt").value.trim(); if (!isi && !berkas.length) return $("#chatTxt").focus(); kirim(isi); };
+
+/* ---------- Lampiran: foto, video, file ---------- */
+const MAKS_MB = 50, MAKS_FILE = 5;
+const EKSTENSI = /\.(jpe?g|png|gif|webp|heic|heif|bmp|mp4|mov|webm|m4v|3gp|avi|mkv|pdf|docx?|xlsx?|pptx?|csv|txt|zip)$/i;
+const namaAman = n => n.normalize("NFKD").replace(/[^\w.\-]+/g, "_").replace(/_+/g, "_").slice(-80) || "file";
+const ukuranTeks = b => b < 1048576 ? Math.max(1, Math.round(b / 1024)) + " KB" : fmt1(b / 1048576) + " MB";
+$("#attachBtn").onclick = () => $("#fileIn").click();
+$("#fileIn").onchange = () => {
+  const salah = [];
+  for (const f of $("#fileIn").files) {
+    if (berkas.length >= MAKS_FILE) { salah.push(`maksimal ${MAKS_FILE} file per pesan`); break; }
+    if (f.size > MAKS_MB * 1048576) salah.push(`${f.name} lebih dari ${MAKS_MB} MB`);
+    else if (!(/^(image|video)\//.test(f.type) || EKSTENSI.test(f.name))) salah.push(`${f.name} jenisnya tidak didukung`);
+    else berkas.push(f);
+  }
+  $("#fileIn").value = ""; $("#fileErr").textContent = salah.length ? "Tidak dilampirkan: " + salah.join("; ") + "." : ""; gambarBerkas();
+};
+function gambarBerkas() {
+  $("#fileChips").innerHTML = berkas.map((f, i) => `<span class="chip"><span>${f.type.startsWith("image/") ? "🖼️" : f.type.startsWith("video/") ? "🎬" : "📄"} ${aman(f.name)} · ${ukuranTeks(f.size)}</span><button type="button" data-unf="${i}" aria-label="Hapus ${aman(f.name)}">✕</button></span>`).join("");
+  $$("[data-unf]").forEach(b => b.onclick = () => { berkas.splice(+b.dataset.unf, 1); gambarBerkas(); });
+}
+function tampilLampiran(l) {
+  const url = tautan[l.path];
+  if (!url) return `<div class="wait">Memuat ${aman(l.nama)}…</div>`;
+  if (/^image\//.test(l.tipe)) return `<a href="${aman(url)}" target="_blank" rel="noopener"><img src="${aman(url)}" alt="${aman(l.nama)}" loading="lazy"></a>`;
+  if (/^video\//.test(l.tipe)) return `<video src="${aman(url)}" controls preload="metadata"></video>`;
+  return `<a class="fcard" href="${aman(url)}" target="_blank" rel="noopener">📄 <span>${aman(l.nama)} <small>· ${ukuranTeks(l.ukuran || 0)} · unduh</small></span></a>`;
+}
+/* File di lemari ini privat: website meminta link sementara (1 jam) untuk yang berhak saja */
+async function muatTautan() {
+  const butuh = chat.flatMap(k => k.lampiran || []).map(l => l.path).filter(p => !tautan[p]);
+  if (!butuh.length) return;
+  const { data, error } = await db.storage.from("lampiran").createSignedUrls(butuh, 3600);
+  if (error) return gagal("memuat lampiran", error);
+  data.forEach(d => { if (d.signedUrl) tautan[d.path] = d.signedUrl; });
+  gambarChat();
+}
+setInterval(() => { tautan = {}; }, 50 * 60000);   // link sementara diperbarui sebelum kedaluwarsa
 $("#mDone").onclick = () => ubahTiket(buka.no, { status:"Resolved" }, "Ditandai selesai");
 $("#eKat").onchange = () => ubahTiket(buka.no, { kategori: $("#eKat").value });
 $("#ePri").onchange = () => ubahTiket(buka.no, { prioritas: $("#ePri").value });
@@ -928,7 +998,7 @@ $("#ePic").onchange = () => ubahTiket(buka.no, { pic_email: $("#ePic").value || 
 $("#mDel").onclick = async () => { if ($("#mDel").textContent !== "Klik lagi untuk hapus") { $("#mDel").textContent = "Klik lagi untuk hapus"; return; }
   const { error } = await db.from("tickets").delete().eq("id", buka.no); if (error) return gagal("menghapus tiket", error);
   tutupModal(); kabar("Tiket dihapus"); segarkan(); };
-function tutupModal() { $("#modal").classList.remove("open"); buka = null; }
+function tutupModal() { $("#modal").classList.remove("open"); buka = null; berkas = []; gambarBerkas(); $("#fileErr").textContent = ""; }
 $("#mClose").onclick = tutupModal;
 $("#modal").onclick = e => { if (e.target.id === "modal") tutupModal(); };
 document.addEventListener("keydown", e => { if (e.key !== "Escape") return; if ($("#aModal").classList.contains("open")) $("#aModal").classList.remove("open"); else if (buka) tutupModal(); });
