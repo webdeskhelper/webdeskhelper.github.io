@@ -536,10 +536,16 @@ async function masuk(user) {
     $("#roNote").classList.toggle("hide", !saya.mgr);
     $$("[data-edit]").forEach(e => e.classList.toggle("hide", saya.mgr));
     $("#gNew").classList.toggle("hide", saya.mgr);
-    if (saya.pic) { $("#myStatus").value = PIC.find(p => p.email === email).status; db.rpc("ping"); pingT = setInterval(() => db.rpc("ping"), 60000); }
+    if (saya.pic) { $("#myStatus").value = PIC.find(p => p.email === email).status; absen(); pingT = setInterval(absen, 60000); }
     susunMenu(); bukaHal("dash");
   } else { $("#lapHome").classList.remove("hide"); $("#lapGuide").classList.add("hide"); gambar(); }
   dengarkan();
+}
+/* PIC "absen" tiap menit, lalu daftar PIC dimuat ulang supaya tanda Online langsung benar */
+async function absen() {
+  const { error } = await db.rpc("ping");
+  if (error) { console.warn("ping gagal:", error.message); return; }
+  if (saya && saya.staf) { await muatOrang(); gambar(); }
 }
 function keluar() {
   saya = null; clearInterval(pingT); if (db) db.removeAllChannels();
@@ -587,7 +593,7 @@ function dengarkan() {
     .on("postgres_changes", { event:"*", schema:"public", table:"template" }, async () => { if (saya && saya.staf) { await muatTemplate(); gambar(); } })
     .on("postgres_changes", { event:"INSERT", schema:"public", table:"comments" }, p => { if (buka && p.new.ticket_id === buka.no) muatChat(); })
     .subscribe();
-  setInterval(() => { if (saya && saya.staf) gambar(); }, 60000);   // perbarui tanda online & umur tiket
+  setInterval(async () => { if (saya && saya.staf) { if (saya.mgr) await muatOrang(); gambar(); } }, 60000);   // perbarui tanda online & umur tiket
 }
 function gambar() { if (!saya) return; saya.staf ? gambarStaf() : gambarPelapor(); }
 
