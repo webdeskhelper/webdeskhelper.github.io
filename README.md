@@ -55,10 +55,13 @@ database.sql   ← database versi 1 (dijalankan pertama kali)
 update-v2.sql  ← update database ke versi 2 (dijalankan setelah versi 1)
 update-v3.sql  ← lampiran file/foto/video di Percakapan (dijalankan setelah versi 2)
 update-v4.sql  ← SLA, tampilan Papan, Pengumuman, PIC catat tiket WA/telepon, prioritas Kritis, Cancelled
+update-v5.sql  ← status sistem, laporan mirip, pusat bantuan tanpa login, catatan internal PIC, pengaturan email
+bantuan.html   ← pusat bantuan (bisa dibuka tanpa login)
+sw.js, manifest.webmanifest, icon-*.png ← supaya bisa dipasang seperti aplikasi & notifikasi
 README.md      ← file ini
 ```
 
-Untuk membuat database dari nol: jalankan `database.sql`, lalu `update-v2.sql`, lalu `update-v3.sql`, lalu `update-v4.sql`.
+Untuk membuat database dari nol: jalankan `database.sql`, lalu `update-v2.sql`, lalu `update-v3.sql`, lalu `update-v4.sql`, lalu `update-v5.sql`.
 
 ## Pengaturan yang dipakai
 
