@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#1E4FBF">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Pusat bantuan · WebDesk Helper</title>
+<meta name="description" content="Panduan mengatasi kendala UFIT, SFA, Unifam.Today, hardware, dan akun. Bisa dibaca tanpa login.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#1E4FBF;--p-hover:#183F99;--p-soft:#E5ECF8;--p-ink:#132F73;
+  --bg:#F5F6F8;--card:#FFFFFF;--ink:#16181D;--muted:#6B7280;--line:#E5E7EB;--hover:#F3F4F6;--red:#B42318;--red-soft:#FDECEA;--ok:#2E7D4F;--shadow:0 1px 2px rgba(16,24,40,.05)}
+[data-theme=dark]{--p:#5B86E5;--p-hover:#7A9DEB;--p-soft:#1B2A4A;--p-ink:#C9D8F7;
+  --bg:#0F1115;--card:#181B21;--ink:#ECEEF2;--muted:#9AA1AC;--line:#272B33;--hover:#20242C;--red:#F0857A;--red-soft:#3A1F1D;--ok:#6CCB93;--shadow:none}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;transition:background .2s,color .2s}
+h1,h2,h3{margin:0;line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:999px;padding:10px 18px;min-height:42px;background:var(--hover);font-weight:600;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-1px)}button:active{transform:scale(.97)}
+.btn{background:var(--p);color:#fff}.btn:hover{background:var(--p-hover)}
+.ghost{background:transparent;border:1px solid var(--line)}
+.danger{background:var(--red-soft);color:var(--red)}
+.link{background:none;padding:0;min-height:0;color:var(--muted);text-decoration:underline;font-weight:500;font-size:13px}.link:hover{transform:none}
+input,select,textarea{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:15px}
+textarea{min-height:96px;resize:vertical}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--p)}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.hide{display:none!important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
+.muted{color:var(--muted)}
+
+.wrap{max-width:920px;margin:0 auto;padding:0 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px;max-width:920px;margin:0 auto}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;color:var(--p);font-size:18px;text-decoration:none}
+.logo img{width:30px;height:30px}
+.hero{background:var(--p);color:#fff;border-radius:26px;padding:34px 30px;margin-top:6px}
+.hero h1{font-size:30px;font-weight:800}.hero p{opacity:.85;margin:8px 0 18px}
+.hero input{background:#fff;color:#16181D;border:0;font-size:16px;padding:14px 18px}
+.sys{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.sys span{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.sys i{width:9px;height:9px;border-radius:50%;background:#16a34a}.sys i.Lambat{background:#d97706}.sys i.Gangguan{background:var(--red)}
+.sys small{font-weight:500;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 14px}
+.tabs button{background:var(--card);border:1px solid var(--line);padding:7px 14px;min-height:0;font-size:13.5px}
+.tabs button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.g{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:6px;font-weight:400;min-height:0}
+.g:hover{border-color:var(--p)}
+.g b{font-size:15.5px}.tag{font-size:12px;font-weight:700;color:var(--p)}
+.ov{position:fixed;inset:0;background:rgba(10,14,25,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.ov.open{display:flex}
+.ov .card{max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:26px}
+.isi{white-space:pre-wrap;line-height:1.7;margin-top:12px}
+.cta{margin-top:30px;padding:22px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.icon{width:42px;height:42px;padding:0;display:grid;place-items:center;background:var(--card);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="top"><a class="logo" href="./"><img src="favicon.svg" alt="">WebDesk Helper</a>
+  <div style="display:flex;gap:8px"><button class="icon" id="tema" aria-label="Ganti tema">◐</button><a href="./" class="btn" style="text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:600">Masuk & lapor</a></div></div>
+<div class="wrap">
+  <section class="hero">
+    <h1>Pusat bantuan</h1>
+    <p>Cari cara mengatasi kendala sebelum membuat laporan. Bisa dibaca tanpa login.</p>
+    <input id="cari" type="search" placeholder="Ketik masalahmu, misal: sinkron SFA, cetak faktur, password…" aria-label="Cari panduan">
+  </section>
+  <div class="sys" id="status" aria-label="Status sistem"></div>
+  <div class="tabs" id="kat"></div>
+  <div class="list" id="list"><p class="muted">Memuat panduan…</p></div>
+  <div class="card cta"><div><b>Masih belum beres?</b><div class="muted" style="font-size:14px">Laporkan ke tim PIC, nanti dibantu sampai selesai.</div></div><a href="./" class="btn" style="text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:600">Buat laporan</a></div>
+</div>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="card"><span class="tag" id="oKat"></span><h2 id="oJudul" style="margin-top:6px"></h2><div class="isi" id="oIsi"></div>
+  <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap"><button class="ghost" id="oTutup">Tutup</button><a href="./" class="btn" style="text-decoration:none;padding:10px 18px;border-radius:999px;font-weight:600">Masih bermasalah? Lapor</a></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+const $ = q => document.querySelector(q);
+const aman = x => String(x ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+try { document.documentElement.dataset.theme = localStorage.getItem("wdh-tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (e) {}
+$("#tema").onclick = () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = t; try { localStorage.setItem("wdh-tema", t); } catch (e) {} };
+const db = window.supabase.createClient("https://zanbvsndrexowhfkqquj.supabase.co", "sb_publishable_exkoBfz5eMm1ZvqeTmZbkg_ZG6XE-yl");
+let PANDUAN = [], kat = "Semua";
+function gambar() {
+  const q = $("#cari").value.toLowerCase().split(/\s+/).filter(w => w.length > 2);
+  const daftar = ["Semua", ...new Set(PANDUAN.map(g => g.kategori))];
+  $("#kat").innerHTML = daftar.map(k => `<button class="${k === kat ? "on" : ""}" data-k="${aman(k)}">${aman(k)}</button>`).join("");
+  document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { kat = b.dataset.k; gambar(); });
+  const hasil = PANDUAN.filter(g => kat === "Semua" || g.kategori === kat).map(g => { const t = (g.judul + " " + g.isi + " " + g.kategori).toLowerCase(); return [g, q.filter(w => t.includes(w)).length]; })
+    .filter(x => !q.length || x[1]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
+  $("#list").innerHTML = hasil.map(g => `<button class="g" data-g="${g.id}"><span class="tag">${aman(g.kategori)}</span><b>${aman(g.judul)}</b><span class="muted" style="font-size:13.5px">${aman(g.isi.split("\n")[0])}</span></button>`).join("")
+    || `<p class="muted">Belum ketemu panduan yang cocok. <a href="./">Buat laporan</a> saja, nanti PIC bantu.</p>`;
+  document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => buka(+b.dataset.g));
+}
+function buka(id) { const g = PANDUAN.find(x => x.id === id); if (!g) return; $("#oKat").textContent = g.kategori; $("#oJudul").textContent = g.judul; $("#oIsi").textContent = g.isi; $("#ov").classList.add("open"); history.replaceState(null, "", "#p" + id); }
+const tutup = () => { $("#ov").classList.remove("open"); history.replaceState(null, "", location.pathname); };
+$("#oTutup").onclick = tutup; $("#ov").onclick = e => { if (e.target.id === "ov") tutup(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") tutup(); });
+$("#cari").oninput = gambar;
+(async () => {
+  const [a, b] = await Promise.all([db.from("panduan").select("id,judul,kategori,isi").order("kategori"), db.from("status_sistem").select("*")]);
+  PANDUAN = a.data || []; gambar();
+  if (a.error) $("#list").innerHTML = `<p class="muted">Panduan belum bisa dimuat. Coba lagi nanti.</p>`;
+  $("#status").innerHTML = (b.data || []).map(r => `<span><i class="${aman(r.status)}"></i>${aman(r.app)} <small>${aman(r.status)}${r.catatan && r.status !== "Normal" ? " · " + aman(r.catatan) : ""}</small></span>`).join("");
+  const m = location.hash.match(/^#p(\d+)/); if (m) buka(+m[1]);
+})();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
