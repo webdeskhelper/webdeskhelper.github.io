@@ -1382,7 +1382,7 @@ function gambarSetelan() {
   const ubah = saya.pic;
   $("#emTo").value = (SET.email_penerima || []).join(", "); $("#emPagi").checked = !!SET.email_pagi; $("#emBulan").checked = !!SET.email_bulanan;
   ["#emTo", "#emPagi", "#emBulan"].forEach(x => $(x).disabled = !ubah);
-  $("#emNote").innerHTML = SET.email_aktif ? "✅ Pengiriman email sudah tersambung." : "⏳ Pengiriman email <b>belum tersambung</b>. Penerima & jadwal sudah bisa diatur; email mulai terkirim setelah layanan email (Resend) disambungkan.";
+  $("#emNote").innerHTML = SET.email_aktif ? "✅ Email otomatis sudah tersambung (Google Apps Script). Ringkasan pagi Senin–Sabtu ±07.30, laporan bulanan tiap tanggal 1 ±08.00." : "⏳ Pengiriman email <b>belum tersambung</b>. Penerima & jadwal sudah bisa diatur; email mulai terkirim setelah Google Apps Script dipasang.";
   $("#slaNote").innerHTML = `Jam kerja: <b>${HARI.filter((_, i) => SET.hari_kerja.includes(i + 1)).join(", ")}</b>, ${String(SET.jam_mulai).padStart(2, "0")}.00–${String(SET.jam_selesai).padStart(2, "0")}.00 · 1 hari kerja = ${jamPerHari()} jam.`;
   $("#slaTbl").innerHTML = `<tr><th>Prioritas</th><th>Respon pertama</th><th>Penyelesaian</th><th>Hitung jam kerja saja</th></tr>` + PRIORITAS.map(p => { const a = SLA[p] || { respon_jam:"", selesai_jam:"", jam_kerja:true };
     const ket = j => a.jam_kerja ? hariTeks(+j) : "24 jam / 7 hari";
